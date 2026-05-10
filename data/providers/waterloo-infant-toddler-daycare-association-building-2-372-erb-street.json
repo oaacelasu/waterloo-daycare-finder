@@ -1,0 +1,27 @@
+{
+  "id": "waterloo-infant-toddler-daycare-association-building-2-372-erb-street",
+  "name": "Waterloo Infant Toddler Daycare Association Building 2",
+  "type": "licensed-daycare",
+  "address": "372 Erb Street, Waterloo, ON N2L 1W6",
+  "coordinates": {
+    "lat": 43.454312,
+    "lng": -80.5485426
+  },
+  "distance_km": 7.7,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

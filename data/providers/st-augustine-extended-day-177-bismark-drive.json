@@ -1,0 +1,27 @@
+{
+  "id": "st-augustine-extended-day-177-bismark-drive",
+  "name": "St. Augustine Extended Day",
+  "type": "licensed-daycare",
+  "address": "177 Bismark Drive, Cambridge, ON N1S 4Y2",
+  "coordinates": {
+    "lat": 43.3694805,
+    "lng": -80.3357485
+  },
+  "distance_km": 12.4,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

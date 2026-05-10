@@ -1,0 +1,27 @@
+{
+  "id": "kw-montessori-school-527-bridgeport-road",
+  "name": "Kw Montessori School",
+  "type": "licensed-daycare",
+  "address": "527 Bridgeport Road, Kitchener, ON N2K 1N6",
+  "coordinates": {
+    "lat": 43.4758827,
+    "lng": -80.4856028
+  },
+  "distance_km": 7.8,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

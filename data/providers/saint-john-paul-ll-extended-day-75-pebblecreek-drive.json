@@ -1,0 +1,27 @@
+{
+  "id": "saint-john-paul-ll-extended-day-75-pebblecreek-drive",
+  "name": "Saint John Paul Ll Extended Day",
+  "type": "licensed-daycare",
+  "address": "75 Pebblecreek Drive, Kitchener, ON N2A 0E3",
+  "coordinates": {
+    "lat": 43.4489905,
+    "lng": -80.4118366
+  },
+  "distance_km": 7.3,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

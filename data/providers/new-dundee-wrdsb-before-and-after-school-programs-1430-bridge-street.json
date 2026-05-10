@@ -1,0 +1,27 @@
+{
+  "id": "new-dundee-wrdsb-before-and-after-school-programs-1430-bridge-street",
+  "name": "New Dundee Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "1430 Bridge Street, New Dundee, ON N0B 2E0",
+  "coordinates": {
+    "lat": 43.3505588,
+    "lng": -80.5323956
+  },
+  "distance_km": 7.5,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

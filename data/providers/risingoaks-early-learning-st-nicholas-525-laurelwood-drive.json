@@ -1,0 +1,28 @@
+{
+  "id": "risingoaks-early-learning-st-nicholas-525-laurelwood-drive",
+  "name": "Risingoaks Early Learning | St. Nicholas",
+  "type": "licensed-daycare",
+  "address": "525 Laurelwood Drive, Waterloo, ON N2V 2N1",
+  "coordinates": {
+    "lat": 43.472243,
+    "lng": -80.587581
+  },
+  "distance_km": 11.4,
+  "phone": "(519) 883-1998",
+  "email": "stnicholas@RisingOaks.ca",
+  "website": "https://www.risingoaks.ca",
+  "one_list_url": "https://regionofwaterloo.onehsn.com/ux_2_0/Provider/Details?providerId=1452",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca",
+    "one-list"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

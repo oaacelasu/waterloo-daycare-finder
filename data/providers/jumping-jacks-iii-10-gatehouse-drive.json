@@ -1,0 +1,27 @@
+{
+  "id": "jumping-jacks-iii-10-gatehouse-drive",
+  "name": "Jumping Jacks  Iii",
+  "type": "licensed-daycare",
+  "address": "10 Gatehouse Drive, Cambridge, ON N1P 1C7",
+  "coordinates": {
+    "lat": 43.3413355,
+    "lng": -80.2805884
+  },
+  "distance_km": 17.7,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

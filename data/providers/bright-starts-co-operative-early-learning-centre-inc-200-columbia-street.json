@@ -1,0 +1,27 @@
+{
+  "id": "bright-starts-co-operative-early-learning-centre-inc-200-columbia-street",
+  "name": "Bright Starts Co-Operative Early Learning Centre Inc.",
+  "type": "licensed-daycare",
+  "address": "200 Columbia Street, Waterloo, ON N2L 3G1",
+  "coordinates": {
+    "lat": 43.4811943,
+    "lng": -80.5455545
+  },
+  "distance_km": 9.9,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "lakeshore-co-operative-nursery-school-315-northlake-drive",
+  "name": "Lakeshore Co-Operative Nursery School",
+  "type": "licensed-daycare",
+  "address": "315 Northlake Drive, Waterloo, ON N2V 1W5",
+  "coordinates": {
+    "lat": 43.5001663,
+    "lng": -80.5540427
+  },
+  "distance_km": 12,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Half day(Less than 6 hours in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

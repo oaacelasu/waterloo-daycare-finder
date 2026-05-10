@@ -1,0 +1,27 @@
+{
+  "id": "waterloo-co-operative-preschool-22-bridgeport-road",
+  "name": "Waterloo Co-Operative Preschool",
+  "type": "licensed-daycare",
+  "address": "22 Bridgeport Road, Waterloo, ON N2L 2Y3",
+  "coordinates": {
+    "lat": 43.4676621,
+    "lng": -80.5246647
+  },
+  "distance_km": 7.7,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Half day(Less than 6 hours in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

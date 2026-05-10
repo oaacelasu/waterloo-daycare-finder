@@ -1,0 +1,27 @@
+{
+  "id": "our-lady-of-lourdes-extended-day-55-roslin-avenue",
+  "name": "Our Lady Of Lourdes Extended Day",
+  "type": "licensed-daycare",
+  "address": "55 Roslin Avenue, Waterloo, ON N2L 6N5",
+  "coordinates": {
+    "lat": 43.4585148,
+    "lng": -80.5299462
+  },
+  "distance_km": 7.1,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

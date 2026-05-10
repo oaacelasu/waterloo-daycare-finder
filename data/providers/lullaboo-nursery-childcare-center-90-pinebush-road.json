@@ -1,0 +1,27 @@
+{
+  "id": "lullaboo-nursery-childcare-center-90-pinebush-road",
+  "name": "Lullaboo Nursery & Childcare Center",
+  "type": "licensed-daycare",
+  "address": "90 Pinebush Road, Cambridge, ON N1R 8J8",
+  "coordinates": {
+    "lat": 43.410054,
+    "lng": -80.3203048
+  },
+  "distance_km": 12.9,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

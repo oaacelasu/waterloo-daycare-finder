@@ -1,0 +1,27 @@
+{
+  "id": "holy-spirit-extended-day-15-gatehouse-drive",
+  "name": "Holy Spirit Extended Day",
+  "type": "licensed-daycare",
+  "address": "15 Gatehouse Drive, Cambridge, ON N1P 1C7",
+  "coordinates": {
+    "lat": 43.3437919,
+    "lng": -80.28065
+  },
+  "distance_km": 17.5,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

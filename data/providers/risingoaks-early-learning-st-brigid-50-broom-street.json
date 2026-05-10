@@ -1,0 +1,27 @@
+{
+  "id": "risingoaks-early-learning-st-brigid-50-broom-street",
+  "name": "Risingoaks Early Learning | St. Brigid",
+  "type": "licensed-daycare",
+  "address": "50 Broom Street, Ayr, ON N0B 1E0",
+  "coordinates": {
+    "lat": 43.2901744,
+    "lng": -80.460491
+  },
+  "distance_km": 13,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

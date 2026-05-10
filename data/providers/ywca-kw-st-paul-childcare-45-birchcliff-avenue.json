@@ -1,0 +1,27 @@
+{
+  "id": "ywca-kw-st-paul-childcare-45-birchcliff-avenue",
+  "name": "Ywca Kw St. Paul Childcare",
+  "type": "licensed-daycare",
+  "address": "45 Birchcliff Avenue, Kitchener, ON N2M 4V7",
+  "coordinates": {
+    "lat": 43.426467,
+    "lng": -80.516835
+  },
+  "distance_km": 3.7,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

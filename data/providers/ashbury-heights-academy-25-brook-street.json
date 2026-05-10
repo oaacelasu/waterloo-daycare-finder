@@ -1,0 +1,27 @@
+{
+  "id": "ashbury-heights-academy-25-brook-street",
+  "name": "Ashbury Heights Academy",
+  "type": "licensed-daycare",
+  "address": "25 Brook Street, Cambridge, ON N1R 4B9",
+  "coordinates": {
+    "lat": 43.366214,
+    "lng": -80.310285
+  },
+  "distance_km": 14.4,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "risingoaks-early-learning-our-lady-of-fatima-55-hammet-street",
+  "name": "Risingoaks Early Learning | Our Lady Of Fatima",
+  "type": "licensed-daycare",
+  "address": "55 Hammet Street, Cambridge, ON N3C 2H5",
+  "coordinates": {
+    "lat": 43.431966,
+    "lng": -80.299933
+  },
+  "distance_km": 14.8,
+  "phone": "(519) 220-1148",
+  "email": "olf@RisingOaks.ca",
+  "website": "https://risingoaks.ca",
+  "one_list_url": "https://regionofwaterloo.onehsn.com/ux_2_0/Provider/Details?providerId=1454",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca",
+    "one-list"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

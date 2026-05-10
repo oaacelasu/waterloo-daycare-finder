@@ -1,0 +1,27 @@
+{
+  "id": "kids-company-tech-town-340-hagey-boulevard",
+  "name": "Kids & Company - Tech Town",
+  "type": "licensed-daycare",
+  "address": "340 Hagey Boulevard, Waterloo, ON N2L 6R6",
+  "coordinates": {
+    "lat": 43.4791594,
+    "lng": -80.5483792
+  },
+  "distance_km": 9.8,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

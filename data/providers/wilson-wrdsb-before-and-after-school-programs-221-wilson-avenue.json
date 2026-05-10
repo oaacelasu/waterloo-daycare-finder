@@ -1,0 +1,27 @@
+{
+  "id": "wilson-wrdsb-before-and-after-school-programs-221-wilson-avenue",
+  "name": "Wilson Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "221 Wilson Avenue, Kitchener, ON N2C 1G9",
+  "coordinates": {
+    "lat": 43.4259761,
+    "lng": -80.4536765
+  },
+  "distance_km": 3.1,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

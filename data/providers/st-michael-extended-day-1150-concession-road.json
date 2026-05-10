@@ -1,0 +1,27 @@
+{
+  "id": "st-michael-extended-day-1150-concession-road",
+  "name": "St. Michael Extended Day",
+  "type": "licensed-daycare",
+  "address": "1150 Concession Road, Cambridge, ON N3H 4L6",
+  "coordinates": {
+    "lat": 43.395999,
+    "lng": -80.3457757
+  },
+  "distance_km": 10.9,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

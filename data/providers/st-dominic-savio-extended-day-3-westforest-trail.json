@@ -1,0 +1,27 @@
+{
+  "id": "st-dominic-savio-extended-day-3-westforest-trail",
+  "name": "St. Dominic Savio Extended Day",
+  "type": "licensed-daycare",
+  "address": "3 Westforest Trail, Kitchener, ON N2N 3A6",
+  "coordinates": {
+    "lat": 43.4338365,
+    "lng": -80.5404206
+  },
+  "distance_km": 5.8,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

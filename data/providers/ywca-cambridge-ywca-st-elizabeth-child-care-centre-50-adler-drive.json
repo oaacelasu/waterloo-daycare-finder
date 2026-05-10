@@ -1,0 +1,27 @@
+{
+  "id": "ywca-cambridge-ywca-st-elizabeth-child-care-centre-50-adler-drive",
+  "name": "Ywca Cambridge - Ywca St. Elizabeth Child Care Centre",
+  "type": "licensed-daycare",
+  "address": "50 Adler Drive, Cambridge, ON N3C 4B7",
+  "coordinates": {
+    "lat": 43.4263674,
+    "lng": -80.2906482
+  },
+  "distance_km": 15.5,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "early-learners-montessori-school-cambridge-555-rose-street",
+  "name": "Early Learners' Montessori School - Cambridge",
+  "type": "licensed-daycare",
+  "address": "555 Rose Street, Cambridge, ON N3H 2E5",
+  "coordinates": {
+    "lat": 43.3918584,
+    "lng": -80.3647416
+  },
+  "distance_km": 9.4,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "mac-maple-grove-preschool-and-childcare-centre-160-courtland-avenue",
+  "name": "Mac Maple Grove Preschool And Childcare Centre",
+  "type": "licensed-daycare",
+  "address": "160 Courtland Avenue, Kitchener, ON N2G 3M6",
+  "coordinates": {
+    "lat": 43.4430803,
+    "lng": -80.4865283
+  },
+  "distance_km": 4.1,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

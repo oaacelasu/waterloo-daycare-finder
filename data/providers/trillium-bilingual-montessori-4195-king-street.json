@@ -1,0 +1,27 @@
+{
+  "id": "trillium-bilingual-montessori-4195-king-street",
+  "name": "Trillium Bilingual Montessori",
+  "type": "licensed-daycare",
+  "address": "4195 King Street, Kitchener, ON N2P 0C1",
+  "coordinates": {
+    "lat": 43.4108439,
+    "lng": -80.4008893
+  },
+  "distance_km": 6.4,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: Other, English, French",
+  "last_updated": "2026-05-10"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "emmanuel-at-sandhills-forest-and-nature-early-learning-3601-sandhills-road",
+  "name": "Emmanuel At Sandhills Forest And Nature Early Learning",
+  "type": "licensed-daycare",
+  "address": "3601 Sandhills Road, Baden, ON N3A 3B9",
+  "coordinates": {
+    "lat": 43.4163311,
+    "lng": -80.661456
+  },
+  "distance_km": 14.7,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

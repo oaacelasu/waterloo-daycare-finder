@@ -1,0 +1,28 @@
+{
+  "id": "ymca-of-three-rivers-child-care-just-for-kids-485-thorndale-drive",
+  "name": "Ymca Of Three Rivers Child Care - Just For Kids",
+  "type": "licensed-daycare",
+  "address": "485 Thorndale Drive, Waterloo, ON N2T 1W5",
+  "coordinates": {
+    "lat": 43.445751,
+    "lng": -80.55426
+  },
+  "distance_km": 7.4,
+  "phone": "(519) 747-5701",
+  "email": "justforkidscc@ytr.ymca.ca",
+  "website": "https://www.ymcathreerivers.ca",
+  "one_list_url": "https://regionofwaterloo.onehsn.com/ux_2_0/Provider/Details?providerId=1451",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca",
+    "one-list"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

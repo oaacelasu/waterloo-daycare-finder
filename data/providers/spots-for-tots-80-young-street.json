@@ -1,0 +1,27 @@
+{
+  "id": "spots-for-tots-80-young-street",
+  "name": "Spots For Tots",
+  "type": "licensed-daycare",
+  "address": "80 Young Street, Kitchener, ON N2H 4Z1",
+  "coordinates": {
+    "lat": 43.4531025,
+    "lng": -80.4915121
+  },
+  "distance_km": 5.3,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Half day(Less than 6 hours in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

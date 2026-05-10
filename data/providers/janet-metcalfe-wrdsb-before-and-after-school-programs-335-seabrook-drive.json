@@ -1,0 +1,27 @@
+{
+  "id": "janet-metcalfe-wrdsb-before-and-after-school-programs-335-seabrook-drive",
+  "name": "Janet Metcalfe Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "335 Seabrook Drive, Kitchener, ON N2R 0G3",
+  "coordinates": {
+    "lat": 43.3859198,
+    "lng": -80.4968474
+  },
+  "distance_km": 2.6,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

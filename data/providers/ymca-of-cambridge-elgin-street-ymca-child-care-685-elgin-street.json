@@ -1,0 +1,27 @@
+{
+  "id": "ymca-of-cambridge-elgin-street-ymca-child-care-685-elgin-street",
+  "name": "Ymca Of Cambridge - Elgin Street Ymca Child Care",
+  "type": "licensed-daycare",
+  "address": "685 Elgin Street, Cambridge, ON N1R 7W6",
+  "coordinates": {
+    "lat": 43.3858149,
+    "lng": -80.3119843
+  },
+  "distance_km": 13.8,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

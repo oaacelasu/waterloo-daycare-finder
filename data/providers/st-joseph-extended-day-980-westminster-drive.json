@@ -1,0 +1,27 @@
+{
+  "id": "st-joseph-extended-day-980-westminster-drive",
+  "name": "St. Joseph Extended Day",
+  "type": "licensed-daycare",
+  "address": "980 Westminster Drive, Cambridge, ON N3H 1V2",
+  "coordinates": {
+    "lat": 43.3892433,
+    "lng": -80.3668367
+  },
+  "distance_km": 9.3,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "happy-explorers-learning-academy-220-waterloo-street",
+  "name": "Happy Explorers Learning Academy",
+  "type": "licensed-daycare",
+  "address": "220 Waterloo Street, New Hamburg, ON N3A 1T8",
+  "coordinates": {
+    "lat": 43.382948,
+    "lng": -80.713935
+  },
+  "distance_km": 19.1,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

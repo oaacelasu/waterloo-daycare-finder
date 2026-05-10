@@ -1,0 +1,27 @@
+{
+  "id": "westvale-wrdsb-before-and-after-school-programs-265-westvale-drive",
+  "name": "Westvale Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "265 Westvale Drive, Waterloo, ON N2T 2B2",
+  "coordinates": {
+    "lat": 43.4445834,
+    "lng": -80.5608812
+  },
+  "distance_km": 7.8,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

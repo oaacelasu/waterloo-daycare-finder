@@ -1,0 +1,27 @@
+{
+  "id": "stewart-ave-wrdsb-before-and-after-school-programs-145-stewart-avenue",
+  "name": "Stewart Ave Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "145 Stewart Avenue, Cambridge, ON N1R 2V5",
+  "coordinates": {
+    "lat": 43.3482165,
+    "lng": -80.3026669
+  },
+  "distance_km": 15.7,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

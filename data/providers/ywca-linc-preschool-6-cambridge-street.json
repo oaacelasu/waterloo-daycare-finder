@@ -1,0 +1,27 @@
+{
+  "id": "ywca-linc-preschool-6-cambridge-street",
+  "name": "Ywca Linc Preschool",
+  "type": "licensed-daycare",
+  "address": "6 Cambridge Street, Cambridge, ON N1R 3R6",
+  "coordinates": {
+    "lat": 43.3605506,
+    "lng": -80.313073
+  },
+  "distance_km": 14.4,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Half day(Less than 6 hours in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

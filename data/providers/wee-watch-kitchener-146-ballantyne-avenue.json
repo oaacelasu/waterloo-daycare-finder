@@ -1,0 +1,27 @@
+{
+  "id": "wee-watch-kitchener-146-ballantyne-avenue",
+  "name": "Wee Watch - Kitchener",
+  "type": "homecare",
+  "address": "146 Ballantyne Avenue, Cambridge, ON N1R 2T2",
+  "coordinates": {
+    "lat": 43.350346,
+    "lng": -80.302783
+  },
+  "distance_km": 15.6,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Extended hours(more than 12 hours), Flexible Hours(e.g. shifts, evenings), Before school, After school, Overnight, Weekend. Language: English",
+  "last_updated": "2026-05-10"
+}

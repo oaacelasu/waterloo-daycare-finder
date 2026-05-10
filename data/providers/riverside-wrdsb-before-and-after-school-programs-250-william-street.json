@@ -1,0 +1,27 @@
+{
+  "id": "riverside-wrdsb-before-and-after-school-programs-250-william-street",
+  "name": "Riverside Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "250 William Street, Elmira, ON N3B 0B9",
+  "coordinates": {
+    "lat": 43.6050975,
+    "lng": -80.5702052
+  },
+  "distance_km": 23.3,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

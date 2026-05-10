@@ -1,0 +1,24 @@
+{
+  "id": "centre-educatif-village-d-elisabeth-280-glenridge-promenade",
+  "name": "Centre Educatif Village D'Elisabeth",
+  "type": "licensed-daycare",
+  "address": "280 Glenridge Promenade, Waterloo, ON N2J 3W4",
+  "coordinates": null,
+  "distance_km": null,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: French",
+  "last_updated": "2026-05-10"
+}

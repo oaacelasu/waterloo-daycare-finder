@@ -1,0 +1,27 @@
+{
+  "id": "ywca-kw-duke-street-childcare-111-duke-street",
+  "name": "Ywca Kw Duke Street Childcare",
+  "type": "licensed-daycare",
+  "address": "111 Duke Street, Kitchener, ON N2H 6P6",
+  "coordinates": {
+    "lat": 43.4520506,
+    "lng": -80.4925241
+  },
+  "distance_km": 5.2,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "driftwood-park-child-care-centre-50-parkland-crescent",
+  "name": "Driftwood Park Child Care Centre",
+  "type": "licensed-daycare",
+  "address": "50 Parkland Crescent, Kitchener, ON N2N 1S4",
+  "coordinates": {
+    "lat": 43.4149089,
+    "lng": -80.5368287
+  },
+  "distance_km": 4.7,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

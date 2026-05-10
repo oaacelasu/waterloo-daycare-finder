@@ -1,0 +1,27 @@
+{
+  "id": "rockway-public-school-wrdsb-before-and-after-school-program-70-vanier-drive",
+  "name": "Rockway Public School Wrdsb Before And After School Program",
+  "type": "licensed-daycare",
+  "address": "70 Vanier Drive, Kitchener, ON N2C 1J5",
+  "coordinates": {
+    "lat": 43.4287303,
+    "lng": -80.4633696
+  },
+  "distance_km": 2.8,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "linwood-wrdsb-before-and-after-school-programs-50-pine-street",
+  "name": "Linwood Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "50 Pine Street, Linwood, ON N0B 2A0",
+  "coordinates": {
+    "lat": 43.5799045,
+    "lng": -80.7327339
+  },
+  "distance_km": 28.1,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

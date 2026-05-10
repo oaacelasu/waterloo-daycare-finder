@@ -1,0 +1,27 @@
+{
+  "id": "holy-trinity-extended-day-program-200-rosenberg-way",
+  "name": "Holy Trinity Extended Day Program",
+  "type": "licensed-daycare",
+  "address": "200 Rosenberg Way, Kitchener, ON N2R 0T2",
+  "coordinates": {
+    "lat": 43.3960591,
+    "lng": -80.4957475
+  },
+  "distance_km": 1.7,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

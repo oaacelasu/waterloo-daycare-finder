@@ -1,0 +1,24 @@
+{
+  "id": "centre-de-leadership-en-petite-enfance-les-coccinelles-158-bridgeport-rue",
+  "name": "Centre De Leadership En Petite Enfance Les Coccinelles",
+  "type": "licensed-daycare",
+  "address": "158 Bridgeport Rue, Waterloo, ON N2J 2K4",
+  "coordinates": null,
+  "distance_km": null,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Before school, After school. Language: French",
+  "last_updated": "2026-05-10"
+}

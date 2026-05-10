@@ -1,0 +1,27 @@
+{
+  "id": "st-teresa-of-calcutta-extended-day-520-saginaw-parkway",
+  "name": "St. Teresa Of Calcutta Extended Day",
+  "type": "licensed-daycare",
+  "address": "520 Saginaw Parkway, Cambridge, ON N1T 1W9",
+  "coordinates": {
+    "lat": 43.3912183,
+    "lng": -80.2833651
+  },
+  "distance_km": 16,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

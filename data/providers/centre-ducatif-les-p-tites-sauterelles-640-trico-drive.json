@@ -1,0 +1,27 @@
+{
+  "id": "centre-ducatif-les-p-tites-sauterelles-640-trico-drive",
+  "name": "Centre Éducatif Les P'Tites Sauterelles",
+  "type": "licensed-daycare",
+  "address": "640 Trico Drive, Cambridge, ON N3H 5P2",
+  "coordinates": {
+    "lat": 43.403541,
+    "lng": -80.34015
+  },
+  "distance_km": 11.3,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Before school, After school. Language: French",
+  "last_updated": "2026-05-10"
+}

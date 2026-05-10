@@ -1,0 +1,27 @@
+{
+  "id": "central-wrdsb-before-and-after-school-programs-175-main-street",
+  "name": "Central Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "175 Main Street, Cambridge, ON N1R 1W5",
+  "coordinates": {
+    "lat": 43.3572908,
+    "lng": -80.3096071
+  },
+  "distance_km": 14.8,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "smithson-wrdsb-before-and-after-programs-150-belleview-avenue",
+  "name": "Smithson Wrdsb Before And After Programs",
+  "type": "licensed-daycare",
+  "address": "150 Belleview Avenue, Kitchener, ON N2B 1G7",
+  "coordinates": {
+    "lat": 43.4545164,
+    "lng": -80.4616528
+  },
+  "distance_km": 5.6,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

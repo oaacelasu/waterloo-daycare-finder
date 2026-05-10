@@ -1,0 +1,27 @@
+{
+  "id": "little-scholars-child-care-535-saginaw-parkway",
+  "name": "Little Scholars Child Care",
+  "type": "licensed-daycare",
+  "address": "535 Saginaw Parkway, Cambridge, ON N1T 0C3",
+  "coordinates": {
+    "lat": 43.3898604,
+    "lng": -80.2839106
+  },
+  "distance_km": 15.9,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

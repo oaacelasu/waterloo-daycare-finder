@@ -1,0 +1,27 @@
+{
+  "id": "simplysmart-childcare-and-montessori-breslau-30-townsend-drive",
+  "name": "Simplysmart Childcare And Montessori-Breslau",
+  "type": "licensed-daycare",
+  "address": "30 Townsend Drive, Breslau, ON N0B 1M0",
+  "coordinates": {
+    "lat": 43.4860256,
+    "lng": -80.4138333
+  },
+  "distance_km": 10.4,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

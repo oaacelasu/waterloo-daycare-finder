@@ -1,0 +1,28 @@
+{
+  "id": "risingoaks-early-learning-saint-john-paul-ii-75-pebblecreek-drive",
+  "name": "Risingoaks Early Learning | Saint John Paul Ii",
+  "type": "licensed-daycare",
+  "address": "75 Pebblecreek Drive, Kitchener, ON N2A 0E3",
+  "coordinates": {
+    "lat": 43.449006,
+    "lng": -80.411175
+  },
+  "distance_km": 7.3,
+  "phone": "(519) 894-0563",
+  "email": "sjp@risingoaks.ca",
+  "website": "https://www.risingoaks.ca",
+  "one_list_url": "https://regionofwaterloo.onehsn.com/ux_2_0/Provider/Details?providerId=1449",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca",
+    "one-list"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

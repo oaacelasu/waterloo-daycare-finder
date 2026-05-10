@@ -1,0 +1,27 @@
+{
+  "id": "eyes-canada-childcare-centre-kitchener-1284-1284-ottawa-street-south",
+  "name": "Eyes Canada Childcare Centre Kitchener 1284",
+  "type": "licensed-daycare",
+  "address": "1284 Ottawa Street South, Kitchener, ON N2E 1M1",
+  "coordinates": {
+    "lat": 43.41697,
+    "lng": -80.511301
+  },
+  "distance_km": 2.8,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

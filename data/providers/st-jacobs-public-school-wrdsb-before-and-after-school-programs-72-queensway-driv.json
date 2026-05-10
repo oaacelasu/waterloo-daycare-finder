@@ -1,0 +1,27 @@
+{
+  "id": "st-jacobs-public-school-wrdsb-before-and-after-school-programs-72-queensway-driv",
+  "name": "St. Jacobs Public School Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "72 Queensway Drive, St. Jacobs, ON N0B 2N0",
+  "coordinates": {
+    "lat": 43.5371253,
+    "lng": -80.5558483
+  },
+  "distance_km": 15.8,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

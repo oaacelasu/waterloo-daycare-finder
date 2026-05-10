@@ -1,0 +1,24 @@
+{
+  "id": "owl-st-luke-550-chesapeake-dr",
+  "name": "Owl - St. Luke",
+  "type": "licensed-daycare",
+  "address": "550 Chesapeake Dr, Waterloo, ON N2K 4G5\nGet directions",
+  "coordinates": null,
+  "distance_km": null,
+  "phone": "Phone Number\n\n\n519-747-0054",
+  "email": "",
+  "website": "https://www.yellowpages.ca/gourl/4e16a60e0de1c4a5a6520426fb207b8de9122505?redirect=http%3A%2F%2Fwww.owlchildcare.org%2F",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "google"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Found via YellowPages.ca search.",
+  "last_updated": "2026-05-10"
+}

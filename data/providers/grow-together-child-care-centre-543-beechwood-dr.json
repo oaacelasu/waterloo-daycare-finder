@@ -1,0 +1,27 @@
+{
+  "id": "grow-together-child-care-centre-543-beechwood-dr",
+  "name": "Grow Together Child Care Centre",
+  "type": "licensed-daycare",
+  "address": "543 Beechwood Dr., Waterloo, ON N2T 2S8",
+  "coordinates": {
+    "lat": 43.4498154,
+    "lng": -80.5625994
+  },
+  "distance_km": 8.2,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

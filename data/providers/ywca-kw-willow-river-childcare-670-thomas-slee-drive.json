@@ -1,0 +1,27 @@
+{
+  "id": "ywca-kw-willow-river-childcare-670-thomas-slee-drive",
+  "name": "Ywca Kw Willow River Childcare",
+  "type": "licensed-daycare",
+  "address": "670 Thomas Slee Drive, Kitchener, ON N2P 0K1",
+  "coordinates": {
+    "lat": 43.3760404,
+    "lng": -80.4244245
+  },
+  "distance_km": 5.6,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

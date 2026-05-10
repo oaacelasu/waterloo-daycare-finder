@@ -1,0 +1,27 @@
+{
+  "id": "n-a-maceachern-public-school-wrdsb-before-and-after-school-programs-580-rolling-",
+  "name": "N.A. Maceachern Public School Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "580 Rolling Hills Drive, Waterloo, ON N2L 4Z9",
+  "coordinates": {
+    "lat": 43.4896835,
+    "lng": -80.5618464
+  },
+  "distance_km": 11.4,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

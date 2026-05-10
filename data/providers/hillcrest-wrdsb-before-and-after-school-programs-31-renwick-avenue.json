@@ -1,0 +1,27 @@
+{
+  "id": "hillcrest-wrdsb-before-and-after-school-programs-31-renwick-avenue",
+  "name": "Hillcrest Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "31 Renwick Avenue, Cambridge, ON N3C 2T5",
+  "coordinates": {
+    "lat": 43.4352295,
+    "lng": -80.3001696
+  },
+  "distance_km": 14.9,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

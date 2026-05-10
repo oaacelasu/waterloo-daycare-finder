@@ -1,0 +1,28 @@
+{
+  "id": "risingoaks-early-learning-st-luke-550-chesapeake-drive",
+  "name": "Risingoaks Early Learning | St. Luke",
+  "type": "licensed-daycare",
+  "address": "550 Chesapeake Drive, Waterloo, ON N2K 4G5",
+  "coordinates": {
+    "lat": 43.509188,
+    "lng": -80.504446
+  },
+  "distance_km": 11.6,
+  "phone": "(519) 747-0054",
+  "email": "stluke@risingoaks.ca",
+  "website": "https://www.risingoaks.ca",
+  "one_list_url": "https://regionofwaterloo.onehsn.com/ux_2_0/Provider/Details?providerId=1450",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca",
+    "one-list"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

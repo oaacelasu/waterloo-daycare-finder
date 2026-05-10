@@ -1,0 +1,27 @@
+{
+  "id": "brason-academy-montessori-school-1-groh-avenue",
+  "name": "Brason Academy Montessori School",
+  "type": "licensed-daycare",
+  "address": "1 Groh Avenue, Cambridge, ON N3C 1Y6",
+  "coordinates": {
+    "lat": 43.4204134,
+    "lng": -80.3221591
+  },
+  "distance_km": 12.8,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

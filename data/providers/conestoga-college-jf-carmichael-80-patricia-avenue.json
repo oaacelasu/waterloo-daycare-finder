@@ -1,0 +1,27 @@
+{
+  "id": "conestoga-college-jf-carmichael-80-patricia-avenue",
+  "name": "Conestoga College Jf Carmichael",
+  "type": "licensed-daycare",
+  "address": "80 Patricia Avenue, Kitchener, ON N2M 1J3",
+  "coordinates": {
+    "lat": 43.4393139,
+    "lng": -80.5043746
+  },
+  "distance_km": 4.2,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

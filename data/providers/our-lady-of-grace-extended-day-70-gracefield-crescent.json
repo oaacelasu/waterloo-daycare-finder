@@ -1,0 +1,27 @@
+{
+  "id": "our-lady-of-grace-extended-day-70-gracefield-crescent",
+  "name": "Our Lady Of Grace Extended Day",
+  "type": "licensed-daycare",
+  "address": "70 Gracefield Crescent, Kitchener, ON N2E 1R9",
+  "coordinates": {
+    "lat": 43.4198651,
+    "lng": -80.4786349
+  },
+  "distance_km": 1.5,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

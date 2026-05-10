@@ -1,0 +1,27 @@
+{
+  "id": "marvelous-minds-early-learning-centre-167-thaler-ave",
+  "name": "Marvelous Minds Early Learning Centre",
+  "type": "licensed-daycare",
+  "address": "167 Thaler Ave., Kitchener, ON N2A 1R5",
+  "coordinates": {
+    "lat": 43.4335106,
+    "lng": -80.4305912
+  },
+  "distance_km": 5,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

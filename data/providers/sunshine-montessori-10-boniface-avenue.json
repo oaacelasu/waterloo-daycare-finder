@@ -1,0 +1,27 @@
+{
+  "id": "sunshine-montessori-10-boniface-avenue",
+  "name": "Sunshine Montessori",
+  "type": "licensed-daycare",
+  "address": "10 Boniface Avenue, Kitchener, ON N2C 1L9",
+  "coordinates": {
+    "lat": 43.4300525,
+    "lng": -80.4649962
+  },
+  "distance_km": 2.9,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

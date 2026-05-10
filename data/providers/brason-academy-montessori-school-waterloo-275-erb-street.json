@@ -1,0 +1,27 @@
+{
+  "id": "brason-academy-montessori-school-waterloo-275-erb-street",
+  "name": "Brason Academy Montessori School - Waterloo",
+  "type": "licensed-daycare",
+  "address": "275 Erb Street, Waterloo, ON N2J 1N6",
+  "coordinates": {
+    "lat": 43.3969624,
+    "lng": -80.3475066
+  },
+  "distance_km": 10.8,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

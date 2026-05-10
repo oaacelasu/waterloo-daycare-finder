@@ -1,0 +1,27 @@
+{
+  "id": "ymca-of-three-rivers-child-care-stepping-stones-177-bismark-drive",
+  "name": "YMCA of Three Rivers Child Care - Stepping Stones",
+  "type": "licensed-daycare",
+  "address": "177 Bismark Drive, Cambridge, ON, N1S 4Y2",
+  "coordinates": {
+    "lat": 43.370603,
+    "lng": -80.336052
+  },
+  "distance_km": 12.3,
+  "phone": "(519) 622-3785",
+  "email": "steppingstonescc@ytr.ymca.ca",
+  "website": "https://www.ymcathreerivers.ca",
+  "one_list_url": "https://regionofwaterloo.onehsn.com/ux_2_0/Provider/Details?providerId=1453",
+  "accepts_infant": false,
+  "min_age_months": 18,
+  "max_age_months": 155,
+  "monthly_fee_estimate": null,
+  "subsidy_available": true,
+  "sources": [
+    "one-list"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Hours:  7:00 AM - 6:00 PM Months: 12 months. (School Age: 10 months: September to June) Special needs. CWELCC.",
+  "last_updated": "2026-05-10"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "tiny-hoppers-sportsworld-4341-king-street",
+  "name": "Tiny Hoppers Sportsworld",
+  "type": "licensed-daycare",
+  "address": "4341 King Street, Kitchener, ON N2P 2E9",
+  "coordinates": {
+    "lat": 43.4078283,
+    "lng": -80.3976285
+  },
+  "distance_km": 6.7,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

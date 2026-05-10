@@ -1,0 +1,27 @@
+{
+  "id": "southridge-wrdsb-before-and-after-school-programs-1425-queen-s-boulevard",
+  "name": "Southridge Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "1425 Queen'S Boulevard, Kitchener, ON N2M 5B3",
+  "coordinates": {
+    "lat": 43.4291513,
+    "lng": -80.5185128
+  },
+  "distance_km": 4,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

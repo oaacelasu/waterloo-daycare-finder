@@ -1,0 +1,27 @@
+{
+  "id": "new-hamburg-area-co-operative-pre-school-3433-huron-road",
+  "name": "New Hamburg Area Co-Operative Pre-School",
+  "type": "licensed-daycare",
+  "address": "3433 Huron Road, New Hamburg, ON N3A 3C4",
+  "coordinates": {
+    "lat": 43.3555422,
+    "lng": -80.6625504
+  },
+  "distance_km": 15.8,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Half day(Less than 6 hours in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

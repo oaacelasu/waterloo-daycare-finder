@@ -1,0 +1,27 @@
+{
+  "id": "howard-robertson-wrdsb-before-and-after-school-programs-130-morgan-avenue",
+  "name": "Howard Robertson Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "130 Morgan Avenue, Kitchener, ON N2A 2M5",
+  "coordinates": {
+    "lat": 43.4300125,
+    "lng": -80.4295396
+  },
+  "distance_km": 4.9,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

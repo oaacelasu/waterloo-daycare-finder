@@ -1,0 +1,27 @@
+{
+  "id": "victoria-learning-centre-592-victoria-street",
+  "name": "Victoria Learning Centre",
+  "type": "licensed-daycare",
+  "address": "592 Victoria Street, Kitchener, ON N2M 3B1",
+  "coordinates": {
+    "lat": 43.4409756,
+    "lng": -80.5173911
+  },
+  "distance_km": 4.9,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

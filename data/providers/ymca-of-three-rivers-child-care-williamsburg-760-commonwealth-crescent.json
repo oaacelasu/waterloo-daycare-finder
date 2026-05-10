@@ -1,0 +1,27 @@
+{
+  "id": "ymca-of-three-rivers-child-care-williamsburg-760-commonwealth-crescent",
+  "name": "Ymca Of Three Rivers Child Care-Williamsburg",
+  "type": "licensed-daycare",
+  "address": "760 Commonwealth Crescent, Kitchener, ON N2E 4K7",
+  "coordinates": {
+    "lat": 43.4027144,
+    "lng": -80.5039806
+  },
+  "distance_km": 2,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

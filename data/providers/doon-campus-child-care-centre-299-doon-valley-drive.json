@@ -1,0 +1,27 @@
+{
+  "id": "doon-campus-child-care-centre-299-doon-valley-drive",
+  "name": "Doon Campus Child Care Centre",
+  "type": "licensed-daycare",
+  "address": "299 Doon Valley Drive, Kitchener, ON N2G 4M4",
+  "coordinates": {
+    "lat": 43.3908313,
+    "lng": -80.4036094
+  },
+  "distance_km": 6.4,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

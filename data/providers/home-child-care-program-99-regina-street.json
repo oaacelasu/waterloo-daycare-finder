@@ -1,0 +1,27 @@
+{
+  "id": "home-child-care-program-99-regina-street",
+  "name": "Home Child Care Program",
+  "type": "homecare",
+  "address": "99 Regina Street, Waterloo, ON N2J 4G6",
+  "coordinates": {
+    "lat": 43.4629336,
+    "lng": -80.5208845
+  },
+  "distance_km": 7.1,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Extended hours(more than 12 hours), Flexible Hours(e.g. shifts, evenings), Before school, After school, Overnight, Weekend. Language: English",
+  "last_updated": "2026-05-10"
+}

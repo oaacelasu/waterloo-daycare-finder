@@ -1,0 +1,27 @@
+{
+  "id": "st-peter-extended-day-92-avenue-road",
+  "name": "St. Peter Extended Day",
+  "type": "licensed-daycare",
+  "address": "92 Avenue Road, Cambridge, ON N1R 1C1",
+  "coordinates": {
+    "lat": 43.3778596,
+    "lng": -80.3104079
+  },
+  "distance_km": 14.1,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

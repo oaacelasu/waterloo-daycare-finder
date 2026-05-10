@@ -1,0 +1,27 @@
+{
+  "id": "suddaby-wrdsb-before-and-after-school-programs-171-frederick-street",
+  "name": "Suddaby Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "171 Frederick Street, Kitchener, ON N2H 2M6",
+  "coordinates": {
+    "lat": 43.4521864,
+    "lng": -80.4824947
+  },
+  "distance_km": 5.1,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

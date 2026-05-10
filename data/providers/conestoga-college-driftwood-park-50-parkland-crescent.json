@@ -1,0 +1,27 @@
+{
+  "id": "conestoga-college-driftwood-park-50-parkland-crescent",
+  "name": "Conestoga College - Driftwood Park",
+  "type": "licensed-daycare",
+  "address": "50 Parkland Crescent, Kitchener, ON, N2N 1S4",
+  "coordinates": {
+    "lat": 43.414694,
+    "lng": -80.536813
+  },
+  "distance_km": 4.7,
+  "phone": "(519) 570-2520",
+  "email": "Hedwards@conestogac.on.ca",
+  "website": "https://www.conestogac.on.ca/child-care-centres",
+  "one_list_url": "https://regionofwaterloo.onehsn.com/ux_2_0/Provider/Details?providerId=2528",
+  "accepts_infant": false,
+  "min_age_months": 18,
+  "max_age_months": 155,
+  "monthly_fee_estimate": null,
+  "subsidy_available": true,
+  "sources": [
+    "one-list"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Hours: Preschool/Toddler: 7:30am-5:30pm YDP: 7:00am-6:00pm Months: 12 months Special needs. CWELCC.",
+  "last_updated": "2026-05-10"
+}

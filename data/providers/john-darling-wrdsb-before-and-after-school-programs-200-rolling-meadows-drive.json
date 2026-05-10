@@ -1,0 +1,27 @@
+{
+  "id": "john-darling-wrdsb-before-and-after-school-programs-200-rolling-meadows-drive",
+  "name": "John Darling Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "200 Rolling Meadows Drive, Kitchener, ON N2N 3G9",
+  "coordinates": {
+    "lat": 43.4200927,
+    "lng": -80.5466535
+  },
+  "distance_km": 5.6,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

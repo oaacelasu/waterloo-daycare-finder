@@ -1,0 +1,27 @@
+{
+  "id": "north-dumfries-preschool-co-operative-92-northumberland-street",
+  "name": "North Dumfries Preschool Co-Operative",
+  "type": "licensed-daycare",
+  "address": "92 Northumberland Street, Ayr, ON N0B 1E0",
+  "coordinates": {
+    "lat": 43.2880505,
+    "lng": -80.4541265
+  },
+  "distance_km": 13.3,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Half day(Less than 6 hours in a day). Language: English",
+  "last_updated": "2026-05-10"
+}

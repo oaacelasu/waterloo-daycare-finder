@@ -1,0 +1,27 @@
+{
+  "id": "ywca-cambridge-blue-heron-child-care-centre-749-grand-valley-drive",
+  "name": "Ywca Cambridge Blue Heron Child Care Centre",
+  "type": "licensed-daycare",
+  "address": "749 Grand Valley Drive, Cambridge, ON N3H 2S3",
+  "coordinates": {
+    "lat": 43.3911562,
+    "lng": -80.3343586
+  },
+  "distance_km": 11.9,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}

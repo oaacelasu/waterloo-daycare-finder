@@ -1,0 +1,27 @@
+{
+  "id": "glencairn-wrdsb-before-and-after-school-programs-664-erinbrook-drive",
+  "name": "Glencairn Wrdsb Before And After School Programs",
+  "type": "licensed-daycare",
+  "address": "664 Erinbrook Drive, Kitchener, ON N2E 2R1",
+  "coordinates": {
+    "lat": 43.4104834,
+    "lng": -80.4914373
+  },
+  "distance_km": 1,
+  "phone": "",
+  "email": "",
+  "website": "",
+  "one_list_url": "",
+  "accepts_infant": true,
+  "min_age_months": null,
+  "max_age_months": null,
+  "monthly_fee_estimate": null,
+  "subsidy_available": null,
+  "sources": [
+    "ontario.ca"
+  ],
+  "application_status": "not_started",
+  "applied_at": null,
+  "notes": "Program: Before school, After school. Language: English",
+  "last_updated": "2026-05-10"
+}
