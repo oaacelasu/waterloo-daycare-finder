@@ -25,8 +25,8 @@ async function geocodeAndEnrich(providers: Provider[]): Promise<void> {
       failed++;
     }
     done++;
-    // Stay well within Google Maps free tier rate limit
-    await new Promise(r => setTimeout(r, 200));
+    // Nominatim rate limit: max 1 req/sec
+    await new Promise(r => setTimeout(r, 1100));
   }
   console.log(`\n[discover] Geocoding done. ${done - failed} succeeded, ${failed} failed.`);
 }

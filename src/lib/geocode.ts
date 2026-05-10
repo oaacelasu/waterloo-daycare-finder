@@ -1,26 +1,39 @@
-import 'dotenv/config';
+// Uses Nominatim (OpenStreetMap) — free, no API key, no billing required.
+// Rate limit: 1 request/second (enforced by caller via 1100ms delay).
+
+interface NominatimResult {
+  lat: string;
+  lon: string;
+  display_name: string;
+}
 
 export async function geocodeAddress(
   address: string
 ): Promise<{ lat: number; lng: number } | null> {
-  const key = process.env.GOOGLE_MAPS_API_KEY;
-  if (!key) {
-    console.warn('[geocode] GOOGLE_MAPS_API_KEY not set — skipping');
-    return null;
-  }
+  const url =
+    `https://nominatim.openstreetmap.org/search?` +
+    `q=${encodeURIComponent(address)}&format=json&limit=1&countrycodes=ca`;
 
-  const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${key}`;
   try {
-    const res = await fetch(url);
-    const data = (await res.json()) as {
-      status: string;
-      results: { geometry: { location: { lat: number; lng: number } } }[];
-    };
-    if (data.status !== 'OK' || !data.results.length) {
-      console.warn(`[geocode] No result for: ${address} (status: ${data.status})`);
+    const res = await fetch(url, {
+      headers: {
+        'User-Agent': 'waterloo-daycare-finder/1.0 (personal project)',
+        'Accept-Language': 'en',
+      },
+    });
+
+    if (!res.ok) {
+      console.warn(`[geocode] HTTP ${res.status} for: ${address}`);
       return null;
     }
-    return data.results[0].geometry.location;
+
+    const data = (await res.json()) as NominatimResult[];
+    if (!data.length) {
+      console.warn(`[geocode] No result for: ${address}`);
+      return null;
+    }
+
+    return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
   } catch (err) {
     console.error(`[geocode] Error for: ${address}`, err);
     return null;
