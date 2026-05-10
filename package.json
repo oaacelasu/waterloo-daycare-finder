@@ -5,9 +5,9 @@
   "type": "commonjs",
   "scripts": {
     "discover": "tsx src/scraper/discover.ts",
-    "apply":    "tsx src/mailer/apply.ts",
-    "monitor":  "tsx src/mailer/monitor.ts",
-    "report":   "tsx src/tracker/report.ts"
+    "apply": "tsx src/mailer/apply.ts",
+    "monitor": "tsx src/mailer/monitor.ts",
+    "report": "tsx src/tracker/report.ts"
   },
   "author": "Oscar Acelas",
   "license": "ISC",
@@ -18,7 +18,8 @@
     "imap-simple": "^5.1.0",
     "mailparser": "^3.9.8",
     "nodemailer": "^8.0.7",
-    "playwright": "^1.59.1"
+    "playwright": "^1.59.1",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@types/node": "^25.6.2",
