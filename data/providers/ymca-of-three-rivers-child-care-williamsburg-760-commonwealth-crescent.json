@@ -20,8 +20,8 @@
   "sources": [
     "ontario.ca"
   ],
-  "application_status": "not_started",
-  "applied_at": null,
+  "application_status": "applied",
+  "applied_at": "2026-05-10",
   "notes": "Program: Full Day(6 hours or more in a day), Half day(Less than 6 hours in a day), Before school, After school. Language: English",
   "last_updated": "2026-05-10"
 }
