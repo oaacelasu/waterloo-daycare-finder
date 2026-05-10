@@ -1,0 +1,30 @@
+{
+  "name": "waterloo-daycare-finder",
+  "version": "1.0.0",
+  "description": "Automated tool to discover, track, and apply to daycare and homecare providers in the Waterloo Region, Ontario.",
+  "type": "commonjs",
+  "scripts": {
+    "discover": "tsx src/scraper/discover.ts",
+    "apply":    "tsx src/mailer/apply.ts",
+    "monitor":  "tsx src/mailer/monitor.ts",
+    "report":   "tsx src/tracker/report.ts"
+  },
+  "author": "Oscar Acelas",
+  "license": "ISC",
+  "dependencies": {
+    "@types/mailparser": "^3.4.6",
+    "cheerio": "^1.2.0",
+    "dotenv": "^17.4.2",
+    "imap-simple": "^5.1.0",
+    "mailparser": "^3.9.8",
+    "nodemailer": "^8.0.7",
+    "playwright": "^1.59.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "@types/nodemailer": "^8.0.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}
