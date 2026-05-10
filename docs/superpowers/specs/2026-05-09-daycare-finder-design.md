@@ -10,11 +10,20 @@
 
 Waitlists for licensed daycares in Waterloo Region can be 1–2+ years long. The strategy is breadth-first: apply to every eligible provider as quickly as possible, sorted by distance from home, then monitor daily for responses.
 
-- **Baby DOB:** October 1, 2025
-- **Care start:** March 2027 (~17 months old)
+### Baby
+- **Name:** Martin Acelas Sabogal
+- **DOB:** October 1, 2025
+- **Age at care start:** ~17 months
 - **Care type needed:** Licensed infant care (0–18 months); toddler rooms as backup
+
+### Family
+- **Father:** Daniel Sabogal — oaacelasu@gmail.com
+- **Mother:** Daniela Sabogal Nieto — daniela.sabogal.nieto@gmail.com
 - **Region:** City of Waterloo, Kitchener, Cambridge (Regional Municipality of Waterloo)
-- **Parent email:** oaacelasu@gmail.com
+- **Care start:** March 2027
+
+### Application email
+All daycare applications are sent **from** Martin's dedicated Gmail account (`martin.acelas.sabogal@gmail.com`). Both parents are **CC'd** on every outgoing email, so all replies land in three inboxes. The monitor phase reads replies from Martin's inbox via Gmail MCP.
 
 ---
 
@@ -25,7 +34,7 @@ Waitlists for licensed daycares in Waterloo Region can be 1–2+ years long. The
 | Language | TypeScript (Node.js) |
 | Scraping (JS-heavy pages) | Playwright |
 | Scraping (static HTML) | node-fetch + Cheerio |
-| Email send/read | Gmail MCP |
+| Email send/read | Gmail MCP (authorized on martin.acelas.sabogal@gmail.com) |
 | Geocoding | Google Maps Geocoding API |
 | Distance calc | Haversine formula (no API needed) |
 | Provider storage | Individual JSON files in `data/providers/` |
@@ -142,8 +151,8 @@ Sorted ascending by `distance_km` (nulls last). Prints ranked queue.
 
 For each provider in the queue, Claude:
 1. Composes a personalized inquiry email from the template at `src/mailer/templates/inquiry.txt`
-2. Substitutes: `{{provider_name}}`, `{{care_start}}`, `{{baby_dob}}`, `{{parent_name}}`
-3. Sends via Gmail MCP from `oaacelasu@gmail.com`
+2. Substitutes: `{{provider_name}}`, `{{care_start}}`, `{{baby_name}}`, `{{baby_dob}}`, `{{father_name}}`, `{{mother_name}}`
+3. Sends via Gmail MCP **from** `martin.acelas.sabogal@gmail.com`, **CC** `oaacelasu@gmail.com` and `daniela.sabogal.nieto@gmail.com`
 4. Updates provider JSON: `application_status → applied`, `applied_at → today`
 
 ### Idempotency guard
