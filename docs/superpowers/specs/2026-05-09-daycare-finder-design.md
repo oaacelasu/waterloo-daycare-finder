@@ -17,8 +17,9 @@ Waitlists for licensed daycares in Waterloo Region can be 1–2+ years long. The
 - **Care type needed:** Licensed infant care (0–18 months); toddler rooms as backup
 
 ### Family
-- **Father:** Daniel Sabogal — oaacelasu@gmail.com
-- **Mother:** Daniela Sabogal Nieto — daniela.sabogal.nieto@gmail.com
+- **Father:** Oscar Antonio Acelas Upegui (b. March 21, 1993) — oaacelasu@gmail.com
+- **Mother:** Laura Daniela Sabogal Nieto (b. May 22, 1995) — daniela.sabogal.nieto@gmail.com
+- **Home:** Unit 502 – 599 Strasburg Road, Kitchener, ON N2E 0H7
 - **Region:** City of Waterloo, Kitchener, Cambridge (Regional Municipality of Waterloo)
 - **Care start:** March 2027
 
