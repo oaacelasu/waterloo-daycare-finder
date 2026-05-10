@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waterloo Daycare Finder — Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 24px; }
+    h1 { font-size: 1.6rem; margin-bottom: 4px; }
+    .subtitle { color: #6e6e73; font-size: .9rem; margin-bottom: 24px; }
+
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .stat-card { background: white; border-radius: 12px; padding: 14px 20px; min-width: 130px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .stat-card .num { font-size: 2rem; font-weight: 700; line-height: 1; }
+    .stat-card .label { font-size: .78rem; color: #6e6e73; margin-top: 4px; }
+    .stat-card.green .num { color: #34c759; }
+    .stat-card.blue .num  { color: #007aff; }
+    .stat-card.yellow .num{ color: #ff9f0a; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filter-btn { border: 1.5px solid #d1d1d6; border-radius: 20px; padding: 5px 14px; font-size: .85rem; cursor: pointer; background: white; transition: all .15s; }
+    .filter-btn.active { background: #007aff; color: white; border-color: #007aff; }
+    .filter-btn:hover:not(.active) { border-color: #007aff; color: #007aff; }
+
+    .table-wrap { background: white; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    thead { background: #f5f5f7; }
+    th { padding: 12px 14px; text-align: left; font-weight: 600; font-size: .8rem; color: #6e6e73; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; user-select: none; }
+    th:hover { color: #007aff; }
+    td { padding: 10px 14px; border-top: 1px solid #f0f0f0; vertical-align: middle; }
+    tr:hover td { background: #f9f9fb; }
+    td a { color: #007aff; text-decoration: none; }
+    td a:hover { text-decoration: underline; }
+    .addr { color: #6e6e73; }
+    .num { font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+    small { font-size: .78rem; color: #6e6e73; }
+
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: .78rem; font-weight: 600; }
+    .badge.gray   { background: #f0f0f0; color: #6e6e73; }
+    .badge.blue   { background: #e3f0ff; color: #007aff; }
+    .badge.yellow { background: #fff5e0; color: #c07000; }
+    .badge.orange { background: #fff0e0; color: #c06000; }
+    .badge.red    { background: #ffe5e5; color: #d00; }
+    .badge.green  { background: #e5f8ea; color: #1a7f37; }
+
+    .hidden { display: none; }
+    .no-results { text-align: center; padding: 40px; color: #6e6e73; }
+  </style>
+</head>
+<body>
+  <h1>🍼 Waterloo Daycare Finder</h1>
+  <p class="subtitle">Martin Acelas Sabogal · Care start: March 2027 · Generated 2026-05-10, 11:52:24 a.m.</p>
+
+  <div class="stats">
+    <div class="stat-card"><div class="num">252</div><div class="label">Total providers</div></div>
+    <div class="stat-card"><div class="num">145</div><div class="label">With email</div></div>
+    <div class="stat-card blue"><div class="num">38</div><div class="label">Applied</div></div>
+    <div class="stat-card yellow"><div class="num">0</div><div class="label">Waitlisted</div></div>
+    <div class="stat-card green"><div class="num">0</div><div class="label">Accepted</div></div>
+    <div class="stat-card"><div class="num">193</div><div class="label">Not started</div></div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All (252)</button>
+    <button class="filter-btn" data-filter="not_started">Not started (193)</button>
+    <button class="filter-btn" data-filter="applied">Applied (38)</button>
+    <button class="filter-btn" data-filter="waitlisted">Waitlisted (0)</button>
+    <button class="filter-btn" data-filter="accepted">Accepted (0)</button>
+    <button class="filter-btn" data-filter="rejected">Rejected</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="providers-table">
+      <thead>
+        <tr>
+          <th data-col="name">Provider</th>
+          <th data-col="dist" class="sorted-asc">Distance ↑</th>
+          <th data-col="type">Type</th>
+          <th data-col="subsidy" class="center">Subsidy</th>
+          <th data-col="email" class="center">Email</th>
+          <th data-col="web" class="center">Website</th>
+          <th data-col="status">Status</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        <tr data-status="applied" data-dist="0.2">
+    <td><a href="https://cl.cscmonavenir.ca/service-de-garde/" target="_blank" rel="noopener">La Garderie Des Lutins De Kitchener</a><br><small class="addr">345 The Country Way, Kitchener</small></td>
+    <td class="num">0.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:cl.garderie@cscmonavenir.ca" title="cl.garderie@cscmonavenir.ca">✓</a></td>
+    <td class="center"><a href="https://cl.cscmonavenir.ca/service-de-garde/" target="_blank" title="https://cl.cscmonavenir.ca/service-de-garde/">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="0.3">
+    <td>Blessed Sacrament Extended Day<br><small class="addr">367 The Country Way, Kitchener</small></td>
+    <td class="num">0.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="rejected" data-dist="1">
+    <td>Glencairn Wrdsb Before And After School Programs<br><small class="addr">664 Erinbrook Drive, Kitchener</small></td>
+    <td class="num">1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="1.2">
+    <td><a href="https://www.kinderwoodacademy.com" target="_blank" rel="noopener">Kinderwood Academy</a><br><small class="addr">139 Washburn Drive, Kitchener</small></td>
+    <td class="num">1.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@kinderwoodacademy.com" title="info@kinderwoodacademy.com">✓</a></td>
+    <td class="center"><a href="https://www.kinderwoodacademy.com" target="_blank" title="https://www.kinderwoodacademy.com">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="1.5">
+    <td>Alpine Wrdsb Before And After School Programs<br><small class="addr">75 Lucerne Drive, Kitchener</small></td>
+    <td class="num">1.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="rejected" data-dist="1.5">
+    <td>Our Lady Of Grace Extended Day<br><small class="addr">70 Gracefield Crescent, Kitchener</small></td>
+    <td class="num">1.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="rejected" data-dist="1.7">
+    <td>Holy Trinity Extended Day Program<br><small class="addr">200 Rosenberg Way, Kitchener</small></td>
+    <td class="num">1.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="rejected" data-dist="1.7">
+    <td>Monsignor Haller Extended Day<br><small class="addr">118 Shea Crescent, Kitchener</small></td>
+    <td class="num">1.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="1.7">
+    <td>Tiny Hoppers Williamsburg Early Learning Centre<br><small class="addr">1188 Fischer Hallman Road, Kitchener</small></td>
+    <td class="num">1.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="1.8">
+    <td>Trillium Wrdsb Before And After Program<br><small class="addr">79 Laurentian Drive, Kitchener</small></td>
+    <td class="num">1.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="2">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">Ymca Of Three Rivers Child Care-Williamsburg</a><br><small class="addr">760 Commonwealth Crescent, Kitchener</small></td>
+    <td class="num">2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:williamsburgcc@ytr.ymca.ca" title="williamsburgcc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="2.1">
+    <td><a href="https://ywkw.ca/early-learning-childcare/" target="_blank" rel="noopener">Ywca Kw Jean Steckle Childcare</a><br><small class="addr">130 Woodbine Avenue, Kitchener</small></td>
+    <td class="num">2.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:michelle.roth@ywkw.ca" title="michelle.roth@ywkw.ca">✓</a></td>
+    <td class="center"><a href="https://ywkw.ca/early-learning-childcare/" target="_blank" title="https://ywkw.ca/early-learning-childcare/">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="2.6">
+    <td><a href="https://www.jhchildcare.com" target="_blank" rel="noopener">Janet Metcalfe Child Care Centre</a><br><small class="addr">335 Seabrook Drive, Kitchener</small></td>
+    <td class="num">2.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:janetmetcalfechildcare@gmail.com" title="janetmetcalfechildcare@gmail.com">✓</a></td>
+    <td class="center"><a href="https://www.jhchildcare.com" target="_blank" title="https://www.jhchildcare.com">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="2.6">
+    <td><a href="https://www.jhchildcare.com" target="_blank" rel="noopener">Janet Metcalfe Wrdsb Before And After School Programs</a><br><small class="addr">335 Seabrook Drive, Kitchener</small></td>
+    <td class="num">2.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:janetmetcalfechildcare@gmail.com" title="janetmetcalfechildcare@gmail.com">✓</a></td>
+    <td class="center"><a href="https://www.jhchildcare.com" target="_blank" title="https://www.jhchildcare.com">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="2.6">
+    <td><a href="https://www.risingoaks.ca" target="_blank" rel="noopener">John Sweeney Extended Day Program</a><br><small class="addr">185 Activa Avenue, Kitchener</small></td>
+    <td class="num">2.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:johnsweeney@RisingOaks.ca" title="johnsweeney@RisingOaks.ca">✓</a></td>
+    <td class="center"><a href="https://www.risingoaks.ca" target="_blank" title="https://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="2.6">
+    <td><a href="https://www.risingoaks.ca" target="_blank" rel="noopener">Risingoaks Early Learning | John Sweeney</a><br><small class="addr">185 Activa Avenue, Kitchener</small></td>
+    <td class="num">2.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:johnsweeney@RisingOaks.ca" title="johnsweeney@RisingOaks.ca">✓</a></td>
+    <td class="center"><a href="https://www.risingoaks.ca" target="_blank" title="https://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="2.7">
+    <td><a href="https://www.plutodaycare.com/" target="_blank" rel="noopener">Pluto Day Care - Activa</a><br><small class="addr">192 Activa Avenue, Kitchener</small></td>
+    <td class="num">2.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:plutoactiva@gmail.com" title="plutoactiva@gmail.com">✓</a></td>
+    <td class="center"><a href="https://www.plutodaycare.com/" target="_blank" title="https://www.plutodaycare.com/">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="2.7">
+    <td>Queen Elizabeth Wrdsb Before And After School Programs<br><small class="addr">191 Hoffman Street, Kitchener</small></td>
+    <td class="num">2.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="2.7">
+    <td><a href="https://www.risingoaks.ca" target="_blank" rel="noopener">Risingoaks Early Learning | Oak Creek</a><br><small class="addr">80 Tartan Avenue, Kitchener</small></td>
+    <td class="num">2.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:oakcreek@RisingOaks.ca" title="oakcreek@RisingOaks.ca">✓</a></td>
+    <td class="center"><a href="https://www.risingoaks.ca" target="_blank" title="https://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="2.7">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">St. Josephine Bakhita Extended Day</a><br><small class="addr">25 Beckview Drive, Kitchener</small></td>
+    <td class="num">2.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:stjosephinebakhitacc@ytr.ymca.ca" title="stjosephinebakhitacc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="2.7">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">Ymca Of Three Rivers Child Care-St. Josephine Bakhita</a><br><small class="addr">25 Beckview Drive, Kitchener</small></td>
+    <td class="num">2.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:stjosephinebakhitacc@ytr.ymca.ca" title="stjosephinebakhitacc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="2.8">
+    <td><a href="https://eyeschildcare.com/kitchener/" target="_blank" rel="noopener">Eyes Canada Childcare Centre Kitchener 1284</a><br><small class="addr">1284 Ottawa Street South, Kitchener</small></td>
+    <td class="num">2.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info.kitchener@eyeschildcare.com" title="info.kitchener@eyeschildcare.com">✓</a></td>
+    <td class="center"><a href="https://eyeschildcare.com/kitchener/" target="_blank" title="https://eyeschildcare.com/kitchener/">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="2.8">
+    <td>Rockway Public School Wrdsb Before And After School Program<br><small class="addr">70 Vanier Drive, Kitchener</small></td>
+    <td class="num">2.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="rejected" data-dist="2.8">
+    <td>St. Kateri Extended Day<br><small class="addr">560 Pioneer Drive, Kitchener</small></td>
+    <td class="num">2.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="2.8">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">Ymca Of Three Rivers Child Care-Little Pause</a><br><small class="addr">560 Pioneer Drive, Kitchener</small></td>
+    <td class="num">2.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:littlepausecc@ytr.ymca.ca" title="littlepausecc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="2.9">
+    <td><a href="https://www.smsschool.ca" target="_blank" rel="noopener">Sunshine Montessori</a><br><small class="addr">10 Boniface Avenue, Kitchener</small></td>
+    <td class="num">2.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:admissions@smsschool.ca" title="admissions@smsschool.ca">✓</a></td>
+    <td class="center"><a href="https://www.smsschool.ca" target="_blank" title="https://www.smsschool.ca">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="2.9">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">Ymca Of Three Rivers Child Care - W.T. Townshend</a><br><small class="addr">245 Activa Avenue, Kitchener</small></td>
+    <td class="num">2.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:wtcc@ytr.ymca.ca" title="wtcc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="3.1">
+    <td><a href="https://doodlebugzearlylearning.ca" target="_blank" rel="noopener">Doodle Bugz</a><br><small class="addr">200 David Bergey Drive, Kitchener</small></td>
+    <td class="num">3.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:doodlebugzearlylearning@gmail.com" title="doodlebugzearlylearning@gmail.com">✓</a></td>
+    <td class="center"><a href="https://doodlebugzearlylearning.ca" target="_blank" title="https://doodlebugzearlylearning.ca">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="3.1">
+    <td>Forest Hill Wrdsb Before And After School Programs<br><small class="addr">255 Westmount Road, Kitchener</small></td>
+    <td class="num">3.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="3.1">
+    <td><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" rel="noopener">Pioneer Park</a><br><small class="addr">55 Upper Canada Drive, Kitchener</small></td>
+    <td class="num">3.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:hedwards@conestogac.on.ca" title="hedwards@conestogac.on.ca">✓</a></td>
+    <td class="center"><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" title="https://www.conestogac.on.ca/child-care-centres">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="3.1">
+    <td><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" rel="noopener">Pioneer Park Wrdsb Before And After School Programs</a><br><small class="addr">55 Upper Canada Drive, Kitchener</small></td>
+    <td class="num">3.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:hedwards@conestogac.on.ca" title="hedwards@conestogac.on.ca">✓</a></td>
+    <td class="center"><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" title="https://www.conestogac.on.ca/child-care-centres">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="3.1">
+    <td>Wilson Wrdsb Before And After School Programs<br><small class="addr">221 Wilson Avenue, Kitchener</small></td>
+    <td class="num">3.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="3.1">
+    <td><a href="https://www.ymcathreerivers.ca/ymca-child-care" target="_blank" rel="noopener">Ymca Of Three Rivers Child Care-Brigadoon</a><br><small class="addr">415 Caryndale Drive, Kitchener</small></td>
+    <td class="num">3.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:brigadooncc@ytr.ymca.ca" title="brigadooncc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca/ymca-child-care" target="_blank" title="https://www.ymcathreerivers.ca/ymca-child-care">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="3.2">
+    <td>St. Bernadette Extended Day<br><small class="addr">245 Lorne Avenue, Kitchener</small></td>
+    <td class="num">3.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="3.5">
+    <td>Angus Valley Montessori<br><small class="addr">873 Fairway Road, Kitchener</small></td>
+    <td class="num">3.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="3.5">
+    <td><a href="https://uwaterloo.ca/psychology" target="_blank" rel="noopener">Universe In The Pocket Montessori School</a><br><small class="addr">121 Westmount Road, Kitchener</small></td>
+    <td class="num">3.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:psych@uwaterloo.ca" title="psych@uwaterloo.ca">✓</a></td>
+    <td class="center"><a href="https://uwaterloo.ca/psychology" target="_blank" title="https://uwaterloo.ca/psychology">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="3.7">
+    <td>St. Aloysius Extended Day<br><small class="addr">504 Connaught Street, Kitchener</small></td>
+    <td class="num">3.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="3.7">
+    <td><a href="https://ywkw.ca/early-learning-childcare/" target="_blank" rel="noopener">Ywca Kw St. Paul Childcare</a><br><small class="addr">45 Birchcliff Avenue, Kitchener</small></td>
+    <td class="num">3.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:laurie.crawford@ywkw.ca" title="laurie.crawford@ywkw.ca">✓</a></td>
+    <td class="center"><a href="https://ywkw.ca/early-learning-childcare/" target="_blank" title="https://ywkw.ca/early-learning-childcare/">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="3.8">
+    <td>St. Timothy Extended Day<br><small class="addr">15 Bechtel Drive, Kitchener</small></td>
+    <td class="num">3.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="3.8">
+    <td><a href="https://sunnydaycare.ca/" target="_blank" rel="noopener">Sunny Day Care</a><br><small class="addr">2209 Kingsway Drive, Kitchener</small></td>
+    <td class="num">3.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:sunnydaycare2015@hotmail.com" title="sunnydaycare2015@hotmail.com">✓</a></td>
+    <td class="center"><a href="https://sunnydaycare.ca/" target="_blank" title="https://sunnydaycare.ca/">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="3.9">
+    <td><a href="https://www.littlechampsacademy.net" target="_blank" rel="noopener">Little Champs Academy Of Learning  &amp; Montessori School</a><br><small class="addr">24 Westmount Road, Kitchener</small></td>
+    <td class="num">3.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:littlechampswestmount@gmail.com" title="littlechampswestmount@gmail.com">✓</a></td>
+    <td class="center"><a href="https://www.littlechampsacademy.net" target="_blank" title="https://www.littlechampsacademy.net">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="4">
+    <td>Meadowlane Wrdsb Before And After School Programs<br><small class="addr">236 Forestwood Drive, Kitchener</small></td>
+    <td class="num">4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="rejected" data-dist="4">
+    <td>Southridge Wrdsb Before And After School Programs<br><small class="addr">1425 Queen'S Boulevard, Kitchener</small></td>
+    <td class="num">4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="4.1">
+    <td><a href="https://www.BrightPathKids.com" target="_blank" rel="noopener">Mac Maple Grove Preschool And Childcare Centre</a><br><small class="addr">160 Courtland Avenue, Kitchener</small></td>
+    <td class="num">4.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:childcare@macmaplegrove.com" title="childcare@macmaplegrove.com">✓</a></td>
+    <td class="center"><a href="https://www.BrightPathKids.com" target="_blank" title="https://www.BrightPathKids.com">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="4.1">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">Ymca Of Three Rivers Child Care-J.W. Gerth</a><br><small class="addr">171 Apple Ridge Drive, Kitchener</small></td>
+    <td class="num">4.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:jwgerthcc@ytr.ymca.ca" title="jwgerthcc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="4.2">
+    <td><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" rel="noopener">Conestoga College Jf Carmichael</a><br><small class="addr">80 Patricia Avenue, Kitchener</small></td>
+    <td class="num">4.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:Hedwards@conestogac.on.ca" title="Hedwards@conestogac.on.ca">✓</a></td>
+    <td class="center"><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" title="https://www.conestogac.on.ca/child-care-centres">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="4.2">
+    <td><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" rel="noopener">Jf Carmichael Wrdsb Before And After School Programs</a><br><small class="addr">80 Patricia Avenue, Kitchener</small></td>
+    <td class="num">4.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:Hedwards@conestogac.on.ca" title="Hedwards@conestogac.on.ca">✓</a></td>
+    <td class="center"><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" title="https://www.conestogac.on.ca/child-care-centres">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="4.4">
+    <td><a href="https://childcareplusdaycare.ca/" target="_blank" rel="noopener">Child Care Plus</a><br><small class="addr">14 Jansen Avenue, Kitchener</small></td>
+    <td class="num">4.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:childcareplusdaycare@hotmail.com" title="childcareplusdaycare@hotmail.com">✓</a></td>
+    <td class="center"><a href="https://childcareplusdaycare.ca/" target="_blank" title="https://childcareplusdaycare.ca/">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="4.4">
+    <td><a href="https://www.plutodaycare.com/" target="_blank" rel="noopener">Pluto Day Care - Weber</a><br><small class="addr">1418 Weber Street, Kitchener</small></td>
+    <td class="num">4.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:plutoweberst@gmail.com" title="plutoweberst@gmail.com">✓</a></td>
+    <td class="center"><a href="https://www.plutodaycare.com/" target="_blank" title="https://www.plutodaycare.com/">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="4.5">
+    <td>St. Mark Extended Day<br><small class="addr">240 Autumn Hill Crescent, Kitchener</small></td>
+    <td class="num">4.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="rejected" data-dist="4.6">
+    <td>Sheppard Wrdsb Before And After School Programs<br><small class="addr">278 Weber Street, Kitchener</small></td>
+    <td class="num">4.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="4.7">
+    <td><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" rel="noopener">Conestoga College - Driftwood Park</a><br><small class="addr">50 Parkland Crescent, Kitchener</small></td>
+    <td class="num">4.7 km</td>
+    <td>Centre</td>
+    <td class="center">✓</td>
+    <td class="center"><a href="mailto:Hedwards@conestogac.on.ca" title="Hedwards@conestogac.on.ca">✓</a></td>
+    <td class="center"><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" title="https://www.conestogac.on.ca/child-care-centres">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="4.7">
+    <td><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" rel="noopener">Driftwood Park Child Care Centre</a><br><small class="addr">50 Parkland Crescent, Kitchener</small></td>
+    <td class="num">4.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:Hedwards@conestogac.on.ca" title="Hedwards@conestogac.on.ca">✓</a></td>
+    <td class="center"><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" title="https://www.conestogac.on.ca/child-care-centres">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="4.9">
+    <td>Howard Robertson Wrdsb Before And After School Programs<br><small class="addr">130 Morgan Avenue, Kitchener</small></td>
+    <td class="num">4.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="4.9">
+    <td><a href="http://www.victorialearningcentre.com/index.html" target="_blank" rel="noopener">Victoria Learning Centre</a><br><small class="addr">592 Victoria Street, Kitchener</small></td>
+    <td class="num">4.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@victorialearningcentre.com" title="info@victorialearningcentre.com">✓</a></td>
+    <td class="center"><a href="http://www.victorialearningcentre.com/index.html" target="_blank" title="http://www.victorialearningcentre.com/index.html">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="rejected" data-dist="5">
+    <td>Franklin Wrdsb Before And After School Programs<br><small class="addr">371 Franklin Street, Kitchener</small></td>
+    <td class="num">5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge red">Rejected</span></td>
+  </tr>
+<tr data-status="applied" data-dist="5">
+    <td><a href="https://marvelousminds.ca/" target="_blank" rel="noopener">Marvelous Minds Early Learning Centre</a><br><small class="addr">167 Thaler Ave., Kitchener</small></td>
+    <td class="num">5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@marvelousminds.ca" title="info@marvelousminds.ca">✓</a></td>
+    <td class="center"><a href="https://marvelousminds.ca/" target="_blank" title="https://marvelousminds.ca/">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="5">
+    <td><a href="https://marvelousminds.ca/" target="_blank" rel="noopener">Marvelous Minds Early Learning Centre</a><br><small class="addr">167 Thaler Avenue, Kitchener</small></td>
+    <td class="num">5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@marvelousminds.ca" title="info@marvelousminds.ca">✓</a></td>
+    <td class="center"><a href="https://marvelousminds.ca/" target="_blank" title="https://marvelousminds.ca/">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="applied" data-dist="5">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">Ymca Of Three Rivers Child Care-Groh</a><br><small class="addr">225 Thomas Slee Drive, Kitchener</small></td>
+    <td class="num">5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:grohcc@ytr.ymca.ca" title="grohcc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge blue">Applied</span><br><small>2026-05-10</small></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.1">
+    <td><a href="http://moppetpreschool.com/" target="_blank" rel="noopener">Moppet Parent Participating Preschool</a><br><small class="addr">171 Frederick Street, Kitchener</small></td>
+    <td class="num">5.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:registration@moppetpreschool.com" title="registration@moppetpreschool.com">✓</a></td>
+    <td class="center"><a href="http://moppetpreschool.com/" target="_blank" title="http://moppetpreschool.com/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.1">
+    <td>St. Anne Kitchener Extended Day<br><small class="addr">250 East Avenue, Kitchener</small></td>
+    <td class="num">5.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.1">
+    <td>Suddaby Wrdsb Before And After School Programs<br><small class="addr">171 Frederick Street, Kitchener</small></td>
+    <td class="num">5.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.2">
+    <td><a href="https://www.risingoaks.ca" target="_blank" rel="noopener">Risingoaks Early Learning | St. Patrick</a><br><small class="addr">1201 River Road, Kitchener</small></td>
+    <td class="num">5.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:stpatrick@risingoaks.ca" title="stpatrick@risingoaks.ca">✓</a></td>
+    <td class="center"><a href="https://www.risingoaks.ca" target="_blank" title="https://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.2">
+    <td><a href="https://ywkw.ca/early-learning-childcare/" target="_blank" rel="noopener">Ywca Kw Duke Street Childcare</a><br><small class="addr">111 Duke Street, Kitchener</small></td>
+    <td class="num">5.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:Michele.kempster@ywkw.ca" title="Michele.kempster@ywkw.ca">✓</a></td>
+    <td class="center"><a href="https://ywkw.ca/early-learning-childcare/" target="_blank" title="https://ywkw.ca/early-learning-childcare/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.3">
+    <td>Hillside Wrdsb Before And After School Programs<br><small class="addr">11 Chopin Drive, Kitchener</small></td>
+    <td class="num">5.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.3">
+    <td><a href="https://stlouis.wcdsb.ca/student-services/child-care/licensed/" target="_blank" rel="noopener">Spots For Tots</a><br><small class="addr">80 Young Street, Kitchener</small></td>
+    <td class="num">5.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:lisa.erickson@wcdsb.ca" title="lisa.erickson@wcdsb.ca">✓</a></td>
+    <td class="center"><a href="https://stlouis.wcdsb.ca/student-services/child-care/licensed/" target="_blank" title="https://stlouis.wcdsb.ca/student-services/child-care/licensed/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.3">
+    <td>St. Daniel Extended Day<br><small class="addr">39 Midland Drive, Kitchener</small></td>
+    <td class="num">5.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.6">
+    <td>John Darling Wrdsb Before And After School Programs<br><small class="addr">200 Rolling Meadows Drive, Kitchener</small></td>
+    <td class="num">5.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.6">
+    <td>Smithson Wrdsb Before And After Programs<br><small class="addr">150 Belleview Avenue, Kitchener</small></td>
+    <td class="num">5.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.6">
+    <td><a href="https://ywkw.ca/" target="_blank" rel="noopener">Ywca Kw Willow River Childcare</a><br><small class="addr">670 Thomas Slee Drive, Kitchener</small></td>
+    <td class="num">5.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:jennifer.marshall@ywkw.ca" title="jennifer.marshall@ywkw.ca">✓</a></td>
+    <td class="center"><a href="https://ywkw.ca/" target="_blank" title="https://ywkw.ca/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.8">
+    <td>King Edward Wrdsb Before And After School Programs<br><small class="addr">709 King Street, Kitchener</small></td>
+    <td class="num">5.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.8">
+    <td>St. Dominic Savio Extended Day<br><small class="addr">3 Westforest Trail, Kitchener</small></td>
+    <td class="num">5.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.8">
+    <td>Westmount Wrdsb Before And After School Programs<br><small class="addr">329 Glasgow Street, Kitchener</small></td>
+    <td class="num">5.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.9">
+    <td><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" rel="noopener">Sandhills</a><br><small class="addr">1250 Victoria Street, Kitchener</small></td>
+    <td class="num">5.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:hedwards@conestogac.on.ca" title="hedwards@conestogac.on.ca">✓</a></td>
+    <td class="center"><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" title="https://www.conestogac.on.ca/child-care-centres">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="5.9">
+    <td><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" rel="noopener">Sandhills Public School Wrdsb Before And After School Programs</a><br><small class="addr">1250 Victoria Street, Kitchener</small></td>
+    <td class="num">5.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:hedwards@conestogac.on.ca" title="hedwards@conestogac.on.ca">✓</a></td>
+    <td class="center"><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" title="https://www.conestogac.on.ca/child-care-centres">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="6.1">
+    <td>Crestview Wrdsb Before And After School Programs<br><small class="addr">153 Montcalm Drive, Kitchener</small></td>
+    <td class="num">6.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="6.3">
+    <td><a href="https://www.elitedaycare.ca" target="_blank" rel="noopener">Elite Daycare - Kitchener</a><br><small class="addr">1557 Highland Road, Kitchener</small></td>
+    <td class="num">6.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:kitchener@elitedaycare.ca" title="kitchener@elitedaycare.ca">✓</a></td>
+    <td class="center"><a href="https://www.elitedaycare.ca" target="_blank" title="https://www.elitedaycare.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="6.4">
+    <td><a href="https://www.conestogac.on.ca/about/facilities/childcarecentre.jsp" target="_blank" rel="noopener">Doon Campus Child Care Centre</a><br><small class="addr">299 Doon Valley Drive, Kitchener</small></td>
+    <td class="num">6.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:decarter@conestogac.on.ca" title="decarter@conestogac.on.ca">✓</a></td>
+    <td class="center"><a href="https://www.conestogac.on.ca/about/facilities/childcarecentre.jsp" target="_blank" title="https://www.conestogac.on.ca/about/facilities/childcarecentre.jsp">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="6.4">
+    <td><a href="https://www.trillium-montessori.com/" target="_blank" rel="noopener">Trillium Bilingual Montessori</a><br><small class="addr">4195 King Street, Kitchener</small></td>
+    <td class="num">6.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:admin@tbmontessori.ca" title="admin@tbmontessori.ca">✓</a></td>
+    <td class="center"><a href="https://www.trillium-montessori.com/" target="_blank" title="https://www.trillium-montessori.com/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="6.5">
+    <td>Ymca Of Three Rivers Child Care-Head To Toe<br><small class="addr">455 University Avenue, Kitchener</small></td>
+    <td class="num">6.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="6.7">
+    <td>Canadian Martyrs Extended Day<br><small class="addr">50 Confederation Drive, Kitchener</small></td>
+    <td class="num">6.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="6.7">
+    <td><a href="https://www.tinyhoppers.ca" target="_blank" rel="noopener">Tiny Hoppers Sportsworld</a><br><small class="addr">4341 King Street, Kitchener</small></td>
+    <td class="num">6.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:sportsworld@tinyhoppers.ca" title="sportsworld@tinyhoppers.ca">✓</a></td>
+    <td class="center"><a href="https://www.tinyhoppers.ca" target="_blank" title="https://www.tinyhoppers.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="6.7">
+    <td><a href="http://brightstartsearlylearning.ca/" target="_blank" rel="noopener">Waterloo Montessori Academy</a><br><small class="addr">200 King Street, Waterloo</small></td>
+    <td class="num">6.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:karen@brightstartsearlylearning.ca" title="karen@brightstartsearlylearning.ca">✓</a></td>
+    <td class="center"><a href="http://brightstartsearlylearning.ca/" target="_blank" title="http://brightstartsearlylearning.ca/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="6.9">
+    <td>Chicopee Hills Wrdsb Before And After School Programs<br><small class="addr">300 Chicopee Hills Drive, Kitchener</small></td>
+    <td class="num">6.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="6.9">
+    <td>St. Teresa (Kitchener) Extended Day<br><small class="addr">270 Edwin Street, Kitchener</small></td>
+    <td class="num">6.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7">
+    <td><a href="https://www.brightpathkids.com" target="_blank" rel="noopener">Brightpath Kitchener</a><br><small class="addr">1151 Victoria Street, Kitchener</small></td>
+    <td class="num">7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:kitchener@brightpathkids.com" title="kitchener@brightpathkids.com">✓</a></td>
+    <td class="center"><a href="https://www.brightpathkids.com" target="_blank" title="https://www.brightpathkids.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7">
+    <td>Elizabeth Ziegler Public School Wrdsb Before And After School Programs<br><small class="addr">90 Moore Avenue, Waterloo</small></td>
+    <td class="num">7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7">
+    <td>Empire Wrdsb Before And After School Programs<br><small class="addr">83 Empire Street, Waterloo</small></td>
+    <td class="num">7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7">
+    <td>Prueter Public School Wrdsb Before And After School Programs<br><small class="addr">40 Prueter Avenue, Kitchener</small></td>
+    <td class="num">7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7">
+    <td><a href="https://simplysmartchildcare.com/daycare-locations/childcare-waterloo/" target="_blank" rel="noopener">Simplysmart Childcare Centre &amp; Montessori</a><br><small class="addr">68 Alexandra Avenue, Waterloo</small></td>
+    <td class="num">7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:Alexandra@simplysmartchildcare.com" title="Alexandra@simplysmartchildcare.com">✓</a></td>
+    <td class="center"><a href="https://simplysmartchildcare.com/daycare-locations/childcare-waterloo/" target="_blank" title="https://simplysmartchildcare.com/daycare-locations/childcare-waterloo/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.1">
+    <td>Home Child Care Program<br><small class="addr">99 Regina Street, Waterloo</small></td>
+    <td class="num">7.1 km</td>
+    <td>Home</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.1">
+    <td><a href="https://www.jhchildcare.com" target="_blank" rel="noopener">Lackner Woods Child Care Centre</a><br><small class="addr">151 Zeller Drive, Kitchener</small></td>
+    <td class="num">7.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:lacknerwoodschildcare@rogers.com" title="lacknerwoodschildcare@rogers.com">✓</a></td>
+    <td class="center"><a href="https://www.jhchildcare.com" target="_blank" title="https://www.jhchildcare.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.1">
+    <td>Mackenzie King Wrdsb Before And After School Programs<br><small class="addr">51 Natchez Road, Kitchener</small></td>
+    <td class="num">7.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.1">
+    <td><a href="https://risingoaks.ca" target="_blank" rel="noopener">Our Lady Of Lourdes Extended Day</a><br><small class="addr">55 Roslin Avenue, Waterloo</small></td>
+    <td class="num">7.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:olf@RisingOaks.ca" title="olf@RisingOaks.ca">✓</a></td>
+    <td class="center"><a href="https://risingoaks.ca" target="_blank" title="https://risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.2">
+    <td><a href="https://stjohnsnurseryschool.ca/" target="_blank" rel="noopener">St. John'S Christian Nursery School</a><br><small class="addr">22 Willow Street, Waterloo</small></td>
+    <td class="num">7.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:admin@stjohnsns.ca" title="admin@stjohnsns.ca">✓</a></td>
+    <td class="center"><a href="https://stjohnsnurseryschool.ca/" target="_blank" title="https://stjohnsnurseryschool.ca/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.2">
+    <td><a href="https://stjohnsnurseryschool.ca/" target="_blank" rel="noopener">Waterloo Infant Toddler Daycare Association-St. John'S Summer Camp</a><br><small class="addr">22 Willow Street, Waterloo</small></td>
+    <td class="num">7.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:admin@stjohnsns.ca" title="admin@stjohnsns.ca">✓</a></td>
+    <td class="center"><a href="https://stjohnsnurseryschool.ca/" target="_blank" title="https://stjohnsnurseryschool.ca/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.3">
+    <td><a href="https://www.mzlc.ca/open-sesame-1" target="_blank" rel="noopener">Open Sesame Headstart Preschool</a><br><small class="addr">29 Westmount Road, Waterloo</small></td>
+    <td class="num">7.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:sesamevolunteer@gmail.com" title="sesamevolunteer@gmail.com">✓</a></td>
+    <td class="center"><a href="https://www.mzlc.ca/open-sesame-1" target="_blank" title="https://www.mzlc.ca/open-sesame-1">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.3">
+    <td><a href="https://www.risingoaks.ca" target="_blank" rel="noopener">Risingoaks Early Learning | Saint John Paul Ii</a><br><small class="addr">75 Pebblecreek Drive, Kitchener</small></td>
+    <td class="num">7.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:sjp@risingoaks.ca" title="sjp@risingoaks.ca">✓</a></td>
+    <td class="center"><a href="https://www.risingoaks.ca" target="_blank" title="https://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.3">
+    <td><a href="https://www.risingoaks.ca" target="_blank" rel="noopener">Saint John Paul Ll Extended Day</a><br><small class="addr">75 Pebblecreek Drive, Kitchener</small></td>
+    <td class="num">7.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:sjp@risingoaks.ca" title="sjp@risingoaks.ca">✓</a></td>
+    <td class="center"><a href="https://www.risingoaks.ca" target="_blank" title="https://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.4">
+    <td>Holy Rosary Extended Day<br><small class="addr">485 Thorndale Drive, Waterloo</small></td>
+    <td class="num">7.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.4">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">Ymca Of Three Rivers Child Care - Just For Kids</a><br><small class="addr">485 Thorndale Drive, Waterloo</small></td>
+    <td class="num">7.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:justforkidscc@ytr.ymca.ca" title="justforkidscc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.5">
+    <td>New Dundee Wrdsb Before And After School Programs<br><small class="addr">1430 Bridge Street, New Dundee</small></td>
+    <td class="num">7.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.7">
+    <td><a href="https://www.risingoaks.ca" target="_blank" rel="noopener">Risingoaks Early Learning | Lincoln Road</a><br><small class="addr">145 Lincoln Road, Waterloo</small></td>
+    <td class="num">7.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:lincoln@RisingOaks.ca" title="lincoln@RisingOaks.ca">✓</a></td>
+    <td class="center"><a href="https://www.risingoaks.ca" target="_blank" title="https://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.7">
+    <td>Waterloo Co-Operative Preschool<br><small class="addr">22 Bridgeport Road, Waterloo</small></td>
+    <td class="num">7.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.7">
+    <td><a href="https://www.witda.com" target="_blank" rel="noopener">Waterloo Infant Toddler Daycare</a><br><small class="addr">368 Erb Street, Waterloo</small></td>
+    <td class="num">7.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@WITDA.com" title="info@WITDA.com">✓</a></td>
+    <td class="center"><a href="https://www.witda.com" target="_blank" title="https://www.witda.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.7">
+    <td><a href="https://www.witda.com" target="_blank" rel="noopener">Waterloo Infant Toddler Daycare Association Building 2</a><br><small class="addr">372 Erb Street, Waterloo</small></td>
+    <td class="num">7.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@WITDA.com" title="info@WITDA.com">✓</a></td>
+    <td class="center"><a href="https://www.witda.com" target="_blank" title="https://www.witda.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.8">
+    <td>Kw Montessori School<br><small class="addr">527 Bridgeport Road, Kitchener</small></td>
+    <td class="num">7.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.8">
+    <td>St. Agnes Extended Day<br><small class="addr">254 Neilson Avenue, Waterloo</small></td>
+    <td class="num">7.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.8">
+    <td><a href="https://www.jhchildcare.com" target="_blank" rel="noopener">Westvale Child Care Centre</a><br><small class="addr">265 Westvale Drive, Waterloo</small></td>
+    <td class="num">7.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:westvale@rogers.com" title="westvale@rogers.com">✓</a></td>
+    <td class="center"><a href="https://www.jhchildcare.com" target="_blank" title="https://www.jhchildcare.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.8">
+    <td><a href="https://www.jhchildcare.com" target="_blank" rel="noopener">Westvale Wrdsb Before And After School Programs</a><br><small class="addr">265 Westvale Drive, Waterloo</small></td>
+    <td class="num">7.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:westvale@rogers.com" title="westvale@rogers.com">✓</a></td>
+    <td class="center"><a href="https://www.jhchildcare.com" target="_blank" title="https://www.jhchildcare.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="7.9">
+    <td><a href="https://www.emmanuelchildcare.ca" target="_blank" rel="noopener">Emmanuel At Brighton Child Care Centre</a><br><small class="addr">65 Noecker Street, Waterloo</small></td>
+    <td class="num">7.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:onelist@eabchildcare.com" title="onelist@eabchildcare.com">✓</a></td>
+    <td class="center"><a href="https://www.emmanuelchildcare.ca" target="_blank" title="https://www.emmanuelchildcare.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="8">
+    <td>Keatsway Wrdsb Before And After School Programs<br><small class="addr">323 Keats Way, Waterloo</small></td>
+    <td class="num">8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="8.2">
+    <td>Grow Together Child Care Centre<br><small class="addr">543 Beechwood Dr., Waterloo</small></td>
+    <td class="num">8.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="8.3">
+    <td>Parkway Wrdsb Before And After School Programs<br><small class="addr">436 Preston Parkway, Cambridge</small></td>
+    <td class="num">8.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="8.3">
+    <td><a href="https://ywkw.ca/early-learning-childcare/" target="_blank" rel="noopener">Ywca Kw Bridge Street Childcare</a><br><small class="addr">8 Bridge Street, Kitchener</small></td>
+    <td class="num">8.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:Ana.cabral@ywkw.ca" title="Ana.cabral@ywkw.ca">✓</a></td>
+    <td class="center"><a href="https://ywkw.ca/early-learning-childcare/" target="_blank" title="https://ywkw.ca/early-learning-childcare/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="8.4">
+    <td><a href="https://www.witda.com" target="_blank" rel="noopener">Waterloo  Infant Toddler Daycare Association-K-W Bilingual School Site</a><br><small class="addr">600 Erb Street, Waterloo</small></td>
+    <td class="num">8.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@witda.com" title="info@witda.com">✓</a></td>
+    <td class="center"><a href="https://www.witda.com" target="_blank" title="https://www.witda.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="8.5">
+    <td>Bridgeport Wrdsb Before And After School Programs<br><small class="addr">59 Bridge Street, Kitchener</small></td>
+    <td class="num">8.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="8.5">
+    <td><a href="https://uwaterloo.ca/psychology/early-childhood-education-centre" target="_blank" rel="noopener">University Of Waterloo - E.C.E. Centre, Psychology</a><br><small class="addr">200 University Avenue, Waterloo</small></td>
+    <td class="num">8.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:ecec@uwaterloo.ca" title="ecec@uwaterloo.ca">✓</a></td>
+    <td class="center"><a href="https://uwaterloo.ca/psychology/early-childhood-education-centre" target="_blank" title="https://uwaterloo.ca/psychology/early-childhood-education-centre">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="8.7">
+    <td>Lincoln Heights Wrdsb Before And After School Programs<br><small class="addr">270 Quickfall Drive, Waterloo</small></td>
+    <td class="num">8.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="8.7">
+    <td>Ymca Of Three Rivers Child Care-St.Boniface<br><small class="addr">225 Starlight Avenue, Breslau</small></td>
+    <td class="num">8.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="8.9">
+    <td>Mary Johnston Wrdsb Before And After School Programs<br><small class="addr">475 Brynhurst Boulevard, Waterloo</small></td>
+    <td class="num">8.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9.3">
+    <td>St. Joseph Extended Day<br><small class="addr">980 Westminster Drive, Cambridge</small></td>
+    <td class="num">9.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9.3">
+    <td><a href="https://www.ymcathreerivers.ca/ymca-child-care" target="_blank" rel="noopener">Ymca Of Three Rivers Child Care - Edna Staebler</a><br><small class="addr">450 Bernay Drive, Waterloo</small></td>
+    <td class="num">9.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:ednastaeblercc@ytr.ymca.ca" title="ednastaeblercc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca/ymca-child-care" target="_blank" title="https://www.ymcathreerivers.ca/ymca-child-care">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9.4">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">Breslau Wrdsb Before And After School Programs</a><br><small class="addr">58 Joseph Street, Breslau</small></td>
+    <td class="num">9.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:stbonifacecc@ytr.ymca.ca" title="stbonifacecc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9.4">
+    <td>Early Learners' Montessori School - Cambridge<br><small class="addr">555 Rose Street, Cambridge</small></td>
+    <td class="num">9.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9.6">
+    <td><a href="https://www.morningsidemontessori.ca" target="_blank" rel="noopener">Morningside Montessori School - King Street</a><br><small class="addr">450 King Street, Cambridge</small></td>
+    <td class="num">9.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@morningsidemontessori.ca" title="info@morningsidemontessori.ca">✓</a></td>
+    <td class="center"><a href="https://www.morningsidemontessori.ca" target="_blank" title="https://www.morningsidemontessori.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9.7">
+    <td>Sandowne Wrdsb Before And After School Programs<br><small class="addr">265 Sandowne Drive, Waterloo</small></td>
+    <td class="num">9.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9.8">
+    <td><a href="https://kidsandcompany.com" target="_blank" rel="noopener">Kids &amp; Company - Tech Town</a><br><small class="addr">340 Hagey Boulevard, Waterloo</small></td>
+    <td class="num">9.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:techtown@kidsandcompany.com" title="techtown@kidsandcompany.com">✓</a></td>
+    <td class="center"><a href="https://kidsandcompany.com" target="_blank" title="https://kidsandcompany.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9.8">
+    <td><a href="https://www.plutodaycare.com/" target="_blank" rel="noopener">Pluto Day Care - King Street</a><br><small class="addr">435 King Street, Waterloo</small></td>
+    <td class="num">9.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:plutokingst@gmail.com" title="plutokingst@gmail.com">✓</a></td>
+    <td class="center"><a href="https://www.plutodaycare.com/" target="_blank" title="https://www.plutodaycare.com/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9.9">
+    <td><a href="http://brightstartsearlylearning.ca/" target="_blank" rel="noopener">Bright Starts Co-Operative Early Learning Centre Inc.</a><br><small class="addr">200 Columbia Street, Waterloo</small></td>
+    <td class="num">9.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:karen@brightstartsearlylearning.ca" title="karen@brightstartsearlylearning.ca">✓</a></td>
+    <td class="center"><a href="http://brightstartsearlylearning.ca/" target="_blank" title="http://brightstartsearlylearning.ca/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9.9">
+    <td>Preston Wrdsb Before And After School Programs<br><small class="addr">210 Westminster Drive, Cambridge</small></td>
+    <td class="num">9.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9.9">
+    <td><a href="http://www.risingoaks.ca" target="_blank" rel="noopener">Risingoaks Early Learning | St. Matthew</a><br><small class="addr">405 Pastern Trail, Waterloo</small></td>
+    <td class="num">9.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:stmatthew@RisingOaks.ca" title="stmatthew@RisingOaks.ca">✓</a></td>
+    <td class="center"><a href="http://www.risingoaks.ca" target="_blank" title="http://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9.9">
+    <td>Winston Churchill Public School Wrdsb Before And After School Programs<br><small class="addr">100 Milford Avenue, Waterloo</small></td>
+    <td class="num">9.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="10.3">
+    <td>Vista Hills Public School Wrdsb Before And After School Programs<br><small class="addr">314 Sweet Gale Street, Waterloo</small></td>
+    <td class="num">10.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="10.4">
+    <td>Laurelwood Public School Wrdsb Before And After School Programs<br><small class="addr">460 Brentcliffe Drive, Waterloo</small></td>
+    <td class="num">10.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="10.4">
+    <td>Simplysmart Childcare And Montessori-Breslau<br><small class="addr">30 Townsend Drive, Breslau</small></td>
+    <td class="num">10.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="10.6">
+    <td>Lexington Wrdsb Before And After School Programs<br><small class="addr">431 Forestlawn Road, Waterloo</small></td>
+    <td class="num">10.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="10.8">
+    <td><a href="https://www.brasonmontessori.ca" target="_blank" rel="noopener">Brason Academy Montessori School - Waterloo</a><br><small class="addr">275 Erb Street, Waterloo</small></td>
+    <td class="num">10.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:office@brasonmontessori.ca" title="office@brasonmontessori.ca">✓</a></td>
+    <td class="center"><a href="https://www.brasonmontessori.ca" target="_blank" title="https://www.brasonmontessori.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="10.8">
+    <td><a href="https://www.BrightPathKids.com" target="_blank" rel="noopener">Brightpath Maple Grove</a><br><small class="addr">1370 Maple Grove Road, Cambridge</small></td>
+    <td class="num">10.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:maplegrove@brightpathkids.com" title="maplegrove@brightpathkids.com">✓</a></td>
+    <td class="center"><a href="https://www.BrightPathKids.com" target="_blank" title="https://www.BrightPathKids.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="10.8">
+    <td>Cedarbrae Wrdsb Before And After School Programs<br><small class="addr">230 Cedarbrae Avenue, Waterloo</small></td>
+    <td class="num">10.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="10.9">
+    <td>Coronation Wrdsb Before And After School Programs<br><small class="addr">757 Concession Road, Cambridge</small></td>
+    <td class="num">10.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="10.9">
+    <td>St. Michael Extended Day<br><small class="addr">1150 Concession Road, Cambridge</small></td>
+    <td class="num">10.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="11.2">
+    <td>Sir Edgar Bauer Extended Day<br><small class="addr">660 Glen Forrest Boulevard, Waterloo</small></td>
+    <td class="num">11.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="11.3">
+    <td><a href="https://lesptitessauterelles.ca/garderie/" target="_blank" rel="noopener">Centre Éducatif Les P'Tites Sauterelles</a><br><small class="addr">640 Trico Drive, Cambridge</small></td>
+    <td class="num">11.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:lesptitessauterelles@cscmonavenir.ca" title="lesptitessauterelles@cscmonavenir.ca">✓</a></td>
+    <td class="center"><a href="https://lesptitessauterelles.ca/garderie/" target="_blank" title="https://lesptitessauterelles.ca/garderie/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="11.4">
+    <td>Lester B. Pearson Wrdsb Before And After School Programs<br><small class="addr">520 Chesapeake Drive, Waterloo</small></td>
+    <td class="num">11.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="11.4">
+    <td>N.A. Maceachern Public School Wrdsb Before And After School Programs<br><small class="addr">580 Rolling Hills Drive, Waterloo</small></td>
+    <td class="num">11.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="11.4">
+    <td><a href="https://www.risingoaks.ca" target="_blank" rel="noopener">Risingoaks Early Learning | St. Nicholas</a><br><small class="addr">525 Laurelwood Drive, Waterloo</small></td>
+    <td class="num">11.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:stnicholas@RisingOaks.ca" title="stnicholas@RisingOaks.ca">✓</a></td>
+    <td class="center"><a href="https://www.risingoaks.ca" target="_blank" title="https://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="11.6">
+    <td><a href="https://www.risingoaks.ca" target="_blank" rel="noopener">Risingoaks Early Learning | St. Luke</a><br><small class="addr">550 Chesapeake Drive, Waterloo</small></td>
+    <td class="num">11.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:stluke@risingoaks.ca" title="stluke@risingoaks.ca">✓</a></td>
+    <td class="center"><a href="https://www.risingoaks.ca" target="_blank" title="https://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="11.9">
+    <td>Abraham Erb Wrdsb Before And After School Programs<br><small class="addr">710 Laurelwood Drive, Waterloo</small></td>
+    <td class="num">11.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="11.9">
+    <td><a href="https://www.ywcacambridge.ca" target="_blank" rel="noopener">Ywca Cambridge Blue Heron Child Care Centre</a><br><small class="addr">749 Grand Valley Drive, Cambridge</small></td>
+    <td class="num">11.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:s.mathers@ywcacambridge.ca" title="s.mathers@ywcacambridge.ca">✓</a></td>
+    <td class="center"><a href="https://www.ywcacambridge.ca" target="_blank" title="https://www.ywcacambridge.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="12">
+    <td><a href="https://www.lakeshorenursery.com/" target="_blank" rel="noopener">Lakeshore Co-Operative Nursery School</a><br><small class="addr">315 Northlake Drive, Waterloo</small></td>
+    <td class="num">12 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:registrar@lakeshorenursery.com" title="registrar@lakeshorenursery.com">✓</a></td>
+    <td class="center"><a href="https://www.lakeshorenursery.com/" target="_blank" title="https://www.lakeshorenursery.com/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="12.1">
+    <td><a href="https://www.jhchildcare.com" target="_blank" rel="noopener">Millen Woods Child Care Centre</a><br><small class="addr">640 New Hampshire Street, Waterloo</small></td>
+    <td class="num">12.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:millenwoodscc@bellnet.ca" title="millenwoodscc@bellnet.ca">✓</a></td>
+    <td class="center"><a href="https://www.jhchildcare.com" target="_blank" title="https://www.jhchildcare.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="12.1">
+    <td>Northlake Woods Wrdsb Before And After Program<br><small class="addr">500 Northlake Drive, Waterloo</small></td>
+    <td class="num">12.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="12.3">
+    <td><a href="https://regionofwaterloo.onehsn.com/ux_2_0/Provider/Details?providerId=13651" target="_blank" rel="noopener">Coronation  Elcc</a><br><small class="addr">765 Coronation Boulevard, Cambridge</small></td>
+    <td class="num">12.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:coronationelcc@hotmail.com" title="coronationelcc@hotmail.com">✓</a></td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="12.3">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">YMCA of Three Rivers Child Care - Stepping Stones</a><br><small class="addr">177 Bismark Drive, Cambridge</small></td>
+    <td class="num">12.3 km</td>
+    <td>Centre</td>
+    <td class="center">✓</td>
+    <td class="center"><a href="mailto:steppingstonescc@ytr.ymca.ca" title="steppingstonescc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="12.4">
+    <td>St. Augustine Extended Day<br><small class="addr">177 Bismark Drive, Cambridge</small></td>
+    <td class="num">12.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="12.4">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">Stepping Stones Ymca Child Care</a><br><small class="addr">177 Bismark Drive, Cambridge</small></td>
+    <td class="num">12.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:steppingstonescc@ytr.ymca.ca" title="steppingstonescc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="12.4">
+    <td><a href="https://www.butterflylearningcentre.com" target="_blank" rel="noopener">The Butterfly Learning Centre</a><br><small class="addr">30 Bathurst Drive, Waterloo</small></td>
+    <td class="num">12.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:jamie@butterflylearningcentre.com" title="jamie@butterflylearningcentre.com">✓</a></td>
+    <td class="center"><a href="https://www.butterflylearningcentre.com" target="_blank" title="https://www.butterflylearningcentre.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="12.5">
+    <td><a href="https://www.edukids.ca/" target="_blank" rel="noopener">Edukids Child Care - Cambridge</a><br><small class="addr">499 Hespeler Road, Cambridge</small></td>
+    <td class="num">12.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:debbie.aguiar@edukids.ca" title="debbie.aguiar@edukids.ca">✓</a></td>
+    <td class="center"><a href="https://www.edukids.ca/" target="_blank" title="https://www.edukids.ca/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="12.8">
+    <td><a href="http://www.brasonmontessori.ca/" target="_blank" rel="noopener">Brason Academy Montessori School</a><br><small class="addr">1 Groh Avenue, Cambridge</small></td>
+    <td class="num">12.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:supervisor@brasonmontessori.ca" title="supervisor@brasonmontessori.ca">✓</a></td>
+    <td class="center"><a href="http://www.brasonmontessori.ca/" target="_blank" title="http://www.brasonmontessori.ca/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="12.9">
+    <td>Blair Road Wrdsb Before And After School Programs<br><small class="addr">85 Sunset Boulevard, Cambridge</small></td>
+    <td class="num">12.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="12.9">
+    <td><a href="https://www.lullaboo.ca" target="_blank" rel="noopener">Lullaboo Nursery &amp; Childcare Center</a><br><small class="addr">90 Pinebush Road, Cambridge</small></td>
+    <td class="num">12.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:cambridge@lullaboo.ca" title="cambridge@lullaboo.ca">✓</a></td>
+    <td class="center"><a href="https://www.lullaboo.ca" target="_blank" title="https://www.lullaboo.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13">
+    <td><a href="https://www.risingoaks.ca" target="_blank" rel="noopener">Risingoaks Early Learning | St. Brigid</a><br><small class="addr">50 Broom Street, Ayr</small></td>
+    <td class="num">13 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:stbrigid@RisingOaks.ca" title="stbrigid@RisingOaks.ca">✓</a></td>
+    <td class="center"><a href="https://www.risingoaks.ca" target="_blank" title="https://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13">
+    <td><a href="https://www.risingoaks.ca" target="_blank" rel="noopener">St. Brigid Extended Day</a><br><small class="addr">50 Broom Street, Ayr</small></td>
+    <td class="num">13 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:stbrigid@RisingOaks.ca" title="stbrigid@RisingOaks.ca">✓</a></td>
+    <td class="center"><a href="https://www.risingoaks.ca" target="_blank" title="https://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13.2">
+    <td>Ayr Wrdsb Before And After School Programs<br><small class="addr">105 Hall Street, Ayr</small></td>
+    <td class="num">13.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13.2">
+    <td>Centennial Cambridge Wrdsb Before And After School Programs<br><small class="addr">100 Weaver Street, Cambridge</small></td>
+    <td class="num">13.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13.2">
+    <td>Islamic Centre Of Cambridge Daycare<br><small class="addr">1550 Dunbar Road, Cambridge</small></td>
+    <td class="num">13.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13.3">
+    <td><a href="https://www.ndpci.ca" target="_blank" rel="noopener">North Dumfries Preschool Co-Operative</a><br><small class="addr">92 Northumberland Street, Ayr</small></td>
+    <td class="num">13.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:admin@ndpci.ca" title="admin@ndpci.ca">✓</a></td>
+    <td class="center"><a href="https://www.ndpci.ca" target="_blank" title="https://www.ndpci.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13.4">
+    <td>Highland Wrdsb Before And After School Programs<br><small class="addr">125 Salisbury Avenue, Cambridge</small></td>
+    <td class="num">13.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13.5">
+    <td>Ayr Early Learning Centre<br><small class="addr">39 Gibson Street, Ayr</small></td>
+    <td class="num">13.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13.5">
+    <td><a href="https://www.tenderlovingdaycare.ca" target="_blank" rel="noopener">Tender Loving Daycare Cambridge</a><br><small class="addr">99 Beechwood Road, Cambridge</small></td>
+    <td class="num">13.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:tenderlovingdaycare@rogers.com" title="tenderlovingdaycare@rogers.com">✓</a></td>
+    <td class="center"><a href="https://www.tenderlovingdaycare.ca" target="_blank" title="https://www.tenderlovingdaycare.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13.6">
+    <td><a href="https://www.willowbraechildcarecambridge.com" target="_blank" rel="noopener">Willowbrae Cambridge</a><br><small class="addr">360 Holiday Inn Drive, Cambridge</small></td>
+    <td class="num">13.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:dbrown@willowbraechildcare.com, wmacdonald@willowbraechildcare.com" title="dbrown@willowbraechildcare.com, wmacdonald@willowbraechildcare.com">✓</a></td>
+    <td class="center"><a href="https://www.willowbraechildcarecambridge.com" target="_blank" title="https://www.willowbraechildcarecambridge.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13.8">
+    <td>Avenue Wrdsb Before And After School Programs<br><small class="addr">40 Gail Street, Cambridge</small></td>
+    <td class="num">13.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13.8">
+    <td><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" rel="noopener">Silverheights Child Care</a><br><small class="addr">390 Scott Road, Cambridge</small></td>
+    <td class="num">13.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:akhatib@conestogac.on.ca" title="akhatib@conestogac.on.ca">✓</a></td>
+    <td class="center"><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" title="https://www.conestogac.on.ca/child-care-centres">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13.8">
+    <td><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" rel="noopener">Silverheights Wrdsb Before And After School Programs</a><br><small class="addr">390 Scott Road, Cambridge</small></td>
+    <td class="num">13.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:akhatib@conestogac.on.ca" title="akhatib@conestogac.on.ca">✓</a></td>
+    <td class="center"><a href="https://www.conestogac.on.ca/child-care-centres" target="_blank" title="https://www.conestogac.on.ca/child-care-centres">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="13.8">
+    <td><a href="https://www.ymcathreerivers.ca/ymca-child-care" target="_blank" rel="noopener">Ymca Of Cambridge - Elgin Street Ymca Child Care</a><br><small class="addr">685 Elgin Street, Cambridge</small></td>
+    <td class="num">13.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:elginstcc@ytr.ymca.ca" title="elginstcc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca/ymca-child-care" target="_blank" title="https://www.ymcathreerivers.ca/ymca-child-care">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14">
+    <td>Manchester Wrdsb Before And After School Programs<br><small class="addr">455 Dundas Street, Cambridge</small></td>
+    <td class="num">14 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14">
+    <td>St. Gabriel Extended Day<br><small class="addr">15 Baldwin Drive, Cambridge</small></td>
+    <td class="num">14 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14">
+    <td><a href="https://www.ymcathreerivers.ca/ymca-child-care" target="_blank" rel="noopener">Ymca Child Care - Cedar Creek</a><br><small class="addr">55 Hilltop Drive, Ayr</small></td>
+    <td class="num">14 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:cedarcreekcc@ytr.ymca.ca" title="cedarcreekcc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca/ymca-child-care" target="_blank" title="https://www.ymcathreerivers.ca/ymca-child-care">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.1">
+    <td>St. Peter Extended Day<br><small class="addr">92 Avenue Road, Cambridge</small></td>
+    <td class="num">14.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.2">
+    <td>Hespeler Wrdsb Before And After School Programs<br><small class="addr">300 Winston Boulevard, Cambridge</small></td>
+    <td class="num">14.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.4">
+    <td><a href="https://ashburyheightsacademy.com/" target="_blank" rel="noopener">Ashbury Heights Academy</a><br><small class="addr">25 Brook Street, Cambridge</small></td>
+    <td class="num">14.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@ashburyheightsacademy.com" title="info@ashburyheightsacademy.com">✓</a></td>
+    <td class="center"><a href="https://ashburyheightsacademy.com/" target="_blank" title="https://ashburyheightsacademy.com/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.4">
+    <td><a href="https://www.montessoricambridge.com" target="_blank" rel="noopener">Montessori School Of Cambridge - Roseview</a><br><small class="addr">9 Roseview Avenue, Cambridge</small></td>
+    <td class="num">14.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:admin@montessoricambridge.com" title="admin@montessoricambridge.com">✓</a></td>
+    <td class="center"><a href="https://www.montessoricambridge.com" target="_blank" title="https://www.montessoricambridge.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.4">
+    <td><a href="https://ywcacambridge.ca/linc-preschool/" target="_blank" rel="noopener">Ywca Linc Preschool</a><br><small class="addr">6 Cambridge Street, Cambridge</small></td>
+    <td class="num">14.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:s.koleci@ywcacambridge.ca" title="s.koleci@ywcacambridge.ca">✓</a></td>
+    <td class="center"><a href="https://ywcacambridge.ca/linc-preschool/" target="_blank" title="https://ywcacambridge.ca/linc-preschool/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.6">
+    <td><a href="https://montessoricambridge.net/" target="_blank" rel="noopener">Montessori Academy Learning Centre Of Cambridge</a><br><small class="addr">82 Beverly Street, Cambridge</small></td>
+    <td class="num">14.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:malccambridge@gmail.com" title="malccambridge@gmail.com">✓</a></td>
+    <td class="center"><a href="https://montessoricambridge.net/" target="_blank" title="https://montessoricambridge.net/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.7">
+    <td><a href="https://www.emmanuelchildcare.ca/" target="_blank" rel="noopener">Emmanuel At Sandhills Forest And Nature Early Learning</a><br><small class="addr">3601 Sandhills Road, Baden</small></td>
+    <td class="num">14.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:Sandhillsonelist@eabchildcare.com" title="Sandhillsonelist@eabchildcare.com">✓</a></td>
+    <td class="center"><a href="https://www.emmanuelchildcare.ca/" target="_blank" title="https://www.emmanuelchildcare.ca/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.8">
+    <td>Central Wrdsb Before And After School Programs<br><small class="addr">175 Main Street, Cambridge</small></td>
+    <td class="num">14.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.8">
+    <td><a href="https://risingoaks.ca" target="_blank" rel="noopener">Risingoaks Early Learning | Our Lady Of Fatima</a><br><small class="addr">55 Hammet Street, Cambridge</small></td>
+    <td class="num">14.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:olf@RisingOaks.ca" title="olf@RisingOaks.ca">✓</a></td>
+    <td class="center"><a href="https://risingoaks.ca" target="_blank" title="https://risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.8">
+    <td>Tait Wrdsb Before And After School Programs<br><small class="addr">184 Tait Street, Cambridge</small></td>
+    <td class="num">14.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.8">
+    <td><a href="https://ywkw.ca/early-learning-childcare/" target="_blank" rel="noopener">Ywca - St. Margaret Child Care Centre</a><br><small class="addr">210 Cowan Boulevard, Cambridge</small></td>
+    <td class="num">14.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:k.whalen@ywcacambridge.ca" title="k.whalen@ywcacambridge.ca">✓</a></td>
+    <td class="center"><a href="https://ywkw.ca/early-learning-childcare/" target="_blank" title="https://ywkw.ca/early-learning-childcare/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.9">
+    <td>Hillcrest Wrdsb Before And After School Programs<br><small class="addr">31 Renwick Avenue, Cambridge</small></td>
+    <td class="num">14.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="14.9">
+    <td><a href="https://risingoaks.ca" target="_blank" rel="noopener">Our Lady Of Fatima Extended Day</a><br><small class="addr">55 Hammet Street, Cambridge</small></td>
+    <td class="num">14.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:olf@RisingOaks.ca" title="olf@RisingOaks.ca">✓</a></td>
+    <td class="center"><a href="https://risingoaks.ca" target="_blank" title="https://risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.2">
+    <td><a href="https://brightpathkids.com/" target="_blank" rel="noopener">Brightpath Cambridge</a><br><small class="addr">460 Sheldon Drive, Cambridge</small></td>
+    <td class="num">15.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:cambridge@brightpathkids.com" title="cambridge@brightpathkids.com">✓</a></td>
+    <td class="center"><a href="https://brightpathkids.com/" target="_blank" title="https://brightpathkids.com/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.2">
+    <td><a href="https://www.ywcacambridge.ca" target="_blank" rel="noopener">Ywca Cambridge Woodland Park Child Care</a><br><small class="addr">555 Ellis Road, Cambridge</small></td>
+    <td class="num">15.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:f.elhefney@ywcacambridge.ca" title="f.elhefney@ywcacambridge.ca">✓</a></td>
+    <td class="center"><a href="https://www.ywcacambridge.ca" target="_blank" title="https://www.ywcacambridge.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.3">
+    <td><a href="https://www.ymcathreerivers.ca/ymca-child-care" target="_blank" rel="noopener">Clemens Mill Ymca Child Care Centre</a><br><small class="addr">335 Saginaw Parkway, Cambridge</small></td>
+    <td class="num">15.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:clemensmillcc@ytr.ymca.ca" title="clemensmillcc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca/ymca-child-care" target="_blank" title="https://www.ymcathreerivers.ca/ymca-child-care">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.3">
+    <td>Conestogo Public School Wrdsb Before And After School Programs<br><small class="addr">1948 Sawmill Road, Conestogo</small></td>
+    <td class="num">15.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.3">
+    <td>St. Anne Cambridge Extended Day<br><small class="addr">127 Elgin Street, Cambridge</small></td>
+    <td class="num">15.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.4">
+    <td><a href="https://www.ywcacambridge.ca" target="_blank" rel="noopener">YWCA of Cambridge - St. Elizabeth</a><br><small class="addr">50 Adler Drive, Cambridge</small></td>
+    <td class="num">15.4 km</td>
+    <td>Centre</td>
+    <td class="center">✓</td>
+    <td class="center"><a href="mailto:m.burris@ywcacambridge.ca" title="m.burris@ywcacambridge.ca">✓</a></td>
+    <td class="center"><a href="https://www.ywcacambridge.ca" target="_blank" title="https://www.ywcacambridge.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.5">
+    <td><a href="https://www.elitedaycare.ca/" target="_blank" rel="noopener">Elite Daycare</a><br><small class="addr">445 Thompson  Dr, Cambridge</small></td>
+    <td class="num">15.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:cambridge@elitedaycare.ca" title="cambridge@elitedaycare.ca">✓</a></td>
+    <td class="center"><a href="https://www.elitedaycare.ca/" target="_blank" title="https://www.elitedaycare.ca/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.5">
+    <td><a href="https://www.healingofthesevengenerations.ca" target="_blank" rel="noopener">Ga’NigǫHi:Yo Indigenous Child Care And Family Centre</a><br><small class="addr">30 Christopher Drive, Cambridge</small></td>
+    <td class="num">15.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:rrichards@h7g.ca" title="rrichards@h7g.ca">✓</a></td>
+    <td class="center"><a href="https://www.healingofthesevengenerations.ca" target="_blank" title="https://www.healingofthesevengenerations.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.5">
+    <td><a href="https://www.ywcacambridge.ca" target="_blank" rel="noopener">St. Elizabeth Extended Day</a><br><small class="addr">50 Adler Drive, Cambridge</small></td>
+    <td class="num">15.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:m.burris@ywcacambridge.ca" title="m.burris@ywcacambridge.ca">✓</a></td>
+    <td class="center"><a href="https://www.ywcacambridge.ca" target="_blank" title="https://www.ywcacambridge.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.5">
+    <td><a href="https://www.ywcacambridge.ca" target="_blank" rel="noopener">Ywca Cambridge - Ywca St. Elizabeth Child Care Centre</a><br><small class="addr">50 Adler Drive, Cambridge</small></td>
+    <td class="num">15.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:m.burris@ywcacambridge.ca" title="m.burris@ywcacambridge.ca">✓</a></td>
+    <td class="center"><a href="https://www.ywcacambridge.ca" target="_blank" title="https://www.ywcacambridge.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.6">
+    <td><a href="https://www.creativebeginningselac.ca" target="_blank" rel="noopener">Creative Beginnings Childcare Centre - Baden</a><br><small class="addr">155 Livingston Boulevard, Baden</small></td>
+    <td class="num">15.6 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@creativebeginningschildcare.ca" title="info@creativebeginningschildcare.ca">✓</a></td>
+    <td class="center"><a href="https://www.creativebeginningselac.ca" target="_blank" title="https://www.creativebeginningselac.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.6">
+    <td><a href="https://www.creativebeginningselac.ca" target="_blank" rel="noopener">Creative Beginnings Early Learning &amp; Care - Baden</a><br><small class="addr">155 Livingston Boulevard, Baden</small></td>
+    <td class="num">15.6 km</td>
+    <td>Centre</td>
+    <td class="center">✓</td>
+    <td class="center"><a href="mailto:info@creativebeginningschildcare.ca" title="info@creativebeginningschildcare.ca">✓</a></td>
+    <td class="center"><a href="https://www.creativebeginningselac.ca" target="_blank" title="https://www.creativebeginningselac.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.6">
+    <td>Wee Watch Enriched Home Child Care Cambridge<br><small class="addr">146 Ballantyne Avenue, Cambridge</small></td>
+    <td class="num">15.6 km</td>
+    <td>Home</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.6">
+    <td>Wee Watch - Kitchener<br><small class="addr">146 Ballantyne Avenue, Cambridge</small></td>
+    <td class="num">15.6 km</td>
+    <td>Home</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.6">
+    <td>Wee Watch- Waterloo And Central Kitchener<br><small class="addr">146 Ballantyne Avenue, Cambridge</small></td>
+    <td class="num">15.6 km</td>
+    <td>Home</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.7">
+    <td>Stewart Ave Wrdsb Before And After School Programs<br><small class="addr">145 Stewart Avenue, Cambridge</small></td>
+    <td class="num">15.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.8">
+    <td><a href="https://NewHamburgpreschool.com" target="_blank" rel="noopener">New Hamburg Area Co-Operative Pre-School</a><br><small class="addr">3433 Huron Road, New Hamburg</small></td>
+    <td class="num">15.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:Teacher@newhamburgpreschool.com" title="Teacher@newhamburgpreschool.com">✓</a></td>
+    <td class="center"><a href="https://NewHamburgpreschool.com" target="_blank" title="https://NewHamburgpreschool.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.8">
+    <td><a href="https://www.stjacobsdaycare.ca" target="_blank" rel="noopener">St. Jacobs Public School Wrdsb Before And After School Programs</a><br><small class="addr">72 Queensway Drive, St. Jacobs</small></td>
+    <td class="num">15.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:director@stjacobsdaycare.ca" title="director@stjacobsdaycare.ca">✓</a></td>
+    <td class="center"><a href="https://www.stjacobsdaycare.ca" target="_blank" title="https://www.stjacobsdaycare.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.9">
+    <td><a href="https://www.littlescholarschildcare.ca" target="_blank" rel="noopener">Little Scholars Child Care</a><br><small class="addr">535 Saginaw Parkway, Cambridge</small></td>
+    <td class="num">15.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:jennifer@littlescholarschildcare.ca" title="jennifer@littlescholarschildcare.ca">✓</a></td>
+    <td class="center"><a href="https://www.littlescholarschildcare.ca" target="_blank" title="https://www.littlescholarschildcare.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="15.9">
+    <td><a href="https://www.stjacobsdaycare.ca" target="_blank" rel="noopener">St. Jacobs Day Care Inc.</a><br><small class="addr">12 Young Street, St. Jacobs</small></td>
+    <td class="num">15.9 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:director@stjacobsdaycare.ca" title="director@stjacobsdaycare.ca">✓</a></td>
+    <td class="center"><a href="https://www.stjacobsdaycare.ca" target="_blank" title="https://www.stjacobsdaycare.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="16">
+    <td>Chalmers Wrdsb Before And After School Programs<br><small class="addr">35 Chalmers Street, Cambridge</small></td>
+    <td class="num">16 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="16">
+    <td>St. Teresa Of Calcutta Extended Day<br><small class="addr">520 Saginaw Parkway, Cambridge</small></td>
+    <td class="num">16 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="16.3">
+    <td><a href="https://www.jhchildcare.com" target="_blank" rel="noopener">Saginaw Child Care Centre</a><br><small class="addr">740 Saginaw Parkway, Cambridge</small></td>
+    <td class="num">16.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:saginawchildcarecentre@gmail.com" title="saginawchildcarecentre@gmail.com">✓</a></td>
+    <td class="center"><a href="https://www.jhchildcare.com" target="_blank" title="https://www.jhchildcare.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="16.3">
+    <td><a href="https://www.jhchildcare.com" target="_blank" rel="noopener">Saginaw Wrdsb Before And After Programs</a><br><small class="addr">740 Saginaw Parkway, Cambridge</small></td>
+    <td class="num">16.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:saginawchildcarecentre@gmail.com" title="saginawchildcarecentre@gmail.com">✓</a></td>
+    <td class="center"><a href="https://www.jhchildcare.com" target="_blank" title="https://www.jhchildcare.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="16.4">
+    <td>Cambridge Christian School Preschool<br><small class="addr">229 Myers Road, Cambridge</small></td>
+    <td class="num">16.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="16.5">
+    <td><a href="https://theoakschildcare.ca" target="_blank" rel="noopener">The Oaks Early Learning Childcare</a><br><small class="addr">147 Elgin Street, Cambridge</small></td>
+    <td class="num">16.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:theoaks@cvcf.ca" title="theoaks@cvcf.ca">✓</a></td>
+    <td class="center"><a href="https://theoakschildcare.ca" target="_blank" title="https://theoakschildcare.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="16.7">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">St. Vincent De Paul Extended Day</a><br><small class="addr">30 Faial Road, Cambridge</small></td>
+    <td class="num">16.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:stvincentdepaulcc@ytr.ymca.ca" title="stvincentdepaulcc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="16.7">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">St. Vincent De Paul Ymca Child Care</a><br><small class="addr">30 Faial Road, Cambridge</small></td>
+    <td class="num">16.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:stvincentdepaulcc@ytr.ymca.ca" title="stvincentdepaulcc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="17.5">
+    <td>Holy Spirit Extended Day<br><small class="addr">15 Gatehouse Drive, Cambridge</small></td>
+    <td class="num">17.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="17.7">
+    <td><a href="https://regionofwaterloo.onehsn.com/ux_2_0/Provider/Details?providerId=3651" target="_blank" rel="noopener">Jumping Jacks Child Care Centre</a><br><small class="addr">685 Myers Road, Cambridge</small></td>
+    <td class="num">17.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:jumpin-jacks@hotmail.com" title="jumpin-jacks@hotmail.com">✓</a></td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="17.7">
+    <td>Jumping Jacks  Iii<br><small class="addr">10 Gatehouse Drive, Cambridge</small></td>
+    <td class="num">17.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="17.8">
+    <td><a href="https://www.ymcathreerivers.ca" target="_blank" rel="noopener">Moffat Creek Child Care</a><br><small class="addr">710 Myers Road, Cambridge</small></td>
+    <td class="num">17.8 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:moffatcreekcc@ytr.ymca.ca" title="moffatcreekcc@ytr.ymca.ca">✓</a></td>
+    <td class="center"><a href="https://www.ymcathreerivers.ca" target="_blank" title="https://www.ymcathreerivers.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="18.7">
+    <td>Forest Glen  Wrdsb Before And After School Programs<br><small class="addr">437 Waterloo Street, New Hamburg</small></td>
+    <td class="num">18.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="19.1">
+    <td><a href="https://www.happyexplorers.ca" target="_blank" rel="noopener">Happy Explorers Learning Academy</a><br><small class="addr">220 Waterloo Street, New Hamburg</small></td>
+    <td class="num">19.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@happyexplorers.ca" title="info@happyexplorers.ca">✓</a></td>
+    <td class="center"><a href="https://www.happyexplorers.ca" target="_blank" title="https://www.happyexplorers.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="19.1">
+    <td>St. Clements Extended Day<br><small class="addr">3639 Lobsinger Line, St. Clements</small></td>
+    <td class="num">19.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="19.2">
+    <td>Holy Family Extended Day<br><small class="addr">313 Huron Street, New Hamburg</small></td>
+    <td class="num">19.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="19.4">
+    <td>Grandview Nh Wrdsb Before And After School Programs<br><small class="addr">341 Huron Street, New Hamburg</small></td>
+    <td class="num">19.4 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="21.5">
+    <td><a href="https://www.creativebeginningschildcare.ca" target="_blank" rel="noopener">Creative Beginnings Childcare- Elmira</a><br><small class="addr">22 Mockingbird Drive, Elmira</small></td>
+    <td class="num">21.5 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:courtneyb@creativebeginningschildcare.ca" title="courtneyb@creativebeginningschildcare.ca">✓</a></td>
+    <td class="center"><a href="https://www.creativebeginningschildcare.ca" target="_blank" title="https://www.creativebeginningschildcare.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="23.2">
+    <td><a href="https://www.littleexplorermontessori.com" target="_blank" rel="noopener">Little Explorer Montessori</a><br><small class="addr">119 Arthur Street, Elmira</small></td>
+    <td class="num">23.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@littleexplorermontessori.com" title="info@littleexplorermontessori.com">✓</a></td>
+    <td class="center"><a href="https://www.littleexplorermontessori.com" target="_blank" title="https://www.littleexplorermontessori.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="23.3">
+    <td><a href="http://www.elmiracommunitynurseryschool.com/" target="_blank" rel="noopener">Elmira Community Nursery School</a><br><small class="addr">250 William Street, Elmira</small></td>
+    <td class="num">23.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:admin@elmiracommunitynurseryschool.com" title="admin@elmiracommunitynurseryschool.com">✓</a></td>
+    <td class="center"><a href="http://www.elmiracommunitynurseryschool.com/" target="_blank" title="http://www.elmiracommunitynurseryschool.com/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="23.3">
+    <td><a href="https://www.jhchildcare.com" target="_blank" rel="noopener">Riverside Child Care Centre</a><br><small class="addr">250 William Street, Elmira</small></td>
+    <td class="num">23.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:jhriversidechildcare@gmail.com" title="jhriversidechildcare@gmail.com">✓</a></td>
+    <td class="center"><a href="https://www.jhchildcare.com" target="_blank" title="https://www.jhchildcare.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="23.3">
+    <td><a href="https://www.jhchildcare.com" target="_blank" rel="noopener">Riverside Wrdsb Before And After School Programs</a><br><small class="addr">250 William Street, Elmira</small></td>
+    <td class="num">23.3 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:jhriversidechildcare@gmail.com" title="jhriversidechildcare@gmail.com">✓</a></td>
+    <td class="center"><a href="https://www.jhchildcare.com" target="_blank" title="https://www.jhchildcare.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="24.2">
+    <td><a href="https://inspiringmindselc.ca/" target="_blank" rel="noopener">Inspiring Minds Early Learning Centre</a><br><small class="addr">1129 Henry Street, Wellesley</small></td>
+    <td class="num">24.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@inspiringmindselc.ca" title="info@inspiringmindselc.ca">✓</a></td>
+    <td class="center"><a href="https://inspiringmindselc.ca/" target="_blank" title="https://inspiringmindselc.ca/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="24.2">
+    <td><a href="http://wellesleycooperativepreschool.com/" target="_blank" rel="noopener">Wellesley And District Co-Operative Preschool</a><br><small class="addr">157 David Street, Wellesley</small></td>
+    <td class="num">24.2 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:supervisor@wellesleycooperativepreschool.com" title="supervisor@wellesleycooperativepreschool.com">✓</a></td>
+    <td class="center"><a href="http://wellesleycooperativepreschool.com/" target="_blank" title="http://wellesleycooperativepreschool.com/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="26.7">
+    <td>Floradale Wrdsb Before And After School Programs<br><small class="addr">35 Florapine Road, Elmira</small></td>
+    <td class="num">26.7 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="28.1">
+    <td>Linwood Wrdsb Before And After School Programs<br><small class="addr">50 Pine Street, Linwood</small></td>
+    <td class="num">28.1 km</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td><a href="https://afeseo.ca/les-coccinelles/" target="_blank" rel="noopener">Centre De Leadership En Petite Enfance Les Coccinelles</a><br><small class="addr">158 Bridgeport Rue, Waterloo</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:les.coccinelles@afeseo.ca" title="les.coccinelles@afeseo.ca">✓</a></td>
+    <td class="center"><a href="https://afeseo.ca/les-coccinelles/" target="_blank" title="https://afeseo.ca/les-coccinelles/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td><a href="https://www.ceve.ca" target="_blank" rel="noopener">Centre Educatif Village D'Elisabeth</a><br><small class="addr">280 Glenridge Promenade, Waterloo</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:direction@ceve.ca" title="direction@ceve.ca">✓</a></td>
+    <td class="center"><a href="https://www.ceve.ca" target="_blank" title="https://www.ceve.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td>Country Hills Wrdsb Before School And After School Program<br><small class="addr">195 Country Hills Drive, Kitchener</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td><a href="https://www.creativebeginningselac.ca" target="_blank" rel="noopener">Creative Beginnings Childcare-Sir Adam Beck</a><br><small class="addr">1140 Snyder'S Road, Baden</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:info@creativebeginningschildcare.ca" title="info@creativebeginningschildcare.ca">✓</a></td>
+    <td class="center"><a href="https://www.creativebeginningselac.ca" target="_blank" title="https://www.creativebeginningselac.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td><a href="https://www.creativebeginningselac.ca" target="_blank" rel="noopener">Creative Beginnings Early Learning &amp; Care- University</a><br><small class="addr">2415 University Avenue, Waterloo</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:martad@creativebeginningselac.ca" title="martad@creativebeginningselac.ca">✓</a></td>
+    <td class="center"><a href="https://www.creativebeginningselac.ca" target="_blank" title="https://www.creativebeginningselac.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td><a href="https://www.emmanuelchildcare.ca" target="_blank" rel="noopener">Emmanuel At Brighton Child Care Centre</a><br><small class="addr">1151 Snyders Flats Road, Bloomingdale</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:onelist@eabchildcare.com" title="onelist@eabchildcare.com">✓</a></td>
+    <td class="center"><a href="https://www.emmanuelchildcare.ca" target="_blank" title="https://www.emmanuelchildcare.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td>Grand View Cambridge Wrdsb Before And After School Programs<br><small class="addr">1144 Hamiton Street, Cambridge</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td>John Mahood Public School Wrdsb Before And After School Programs<br><small class="addr">5 First Street, Elmira</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td><a href="https://www.jhchildcare.com" target="_blank" rel="noopener">Lackner Woods Wrdsb Before And After School Programs</a><br><small class="addr">151 Zeller Avenue, Kitchener</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:lacknerwoodschildcare@rogers.com" title="lacknerwoodschildcare@rogers.com">✓</a></td>
+    <td class="center"><a href="https://www.jhchildcare.com" target="_blank" title="https://www.jhchildcare.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td><a href="https://www.jhchildcare.com" target="_blank" rel="noopener">Millen Woods Wrdsb Before And After School Programs</a><br><small class="addr">640 New Hampsire Street, Waterloo</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:millenwoodscc@bellnet.ca" title="millenwoodscc@bellnet.ca">✓</a></td>
+    <td class="center"><a href="https://www.jhchildcare.com" target="_blank" title="https://www.jhchildcare.com">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td><a href="https://www.risingoaks.ca" target="_blank" rel="noopener">Owl - St. Luke</a><br><small class="addr">550 Chesapeake Dr, Waterloo</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:stluke@risingoaks.ca" title="stluke@risingoaks.ca">✓</a></td>
+    <td class="center"><a href="https://www.risingoaks.ca" target="_blank" title="https://www.risingoaks.ca">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td><a href="https://ywkw.ca/early-learning-childcare/" target="_blank" rel="noopener">St. Paul Extended Day</a><br><small class="addr">45 Birchcliffe Avenue, Kitchener</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:laurie.crawford@ywkw.ca" title="laurie.crawford@ywkw.ca">✓</a></td>
+    <td class="center"><a href="https://ywkw.ca/early-learning-childcare/" target="_blank" title="https://ywkw.ca/early-learning-childcare/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td>St. Teresa Of Avila Extended Day Program<br><small class="addr">69-75 First Street, Elmira</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td class="center">—</td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+<tr data-status="not_started" data-dist="9999">
+    <td><a href="http://wellesleycooperativepreschool.com/" target="_blank" rel="noopener">Wellesley Wrdsb Before And After School Programs</a><br><small class="addr">1059 Queens Bush Road, Wellesley</small></td>
+    <td class="num">—</td>
+    <td>Centre</td>
+    <td class="center">—</td>
+    <td class="center"><a href="mailto:supervisor@wellesleycooperativepreschool.com" title="supervisor@wellesleycooperativepreschool.com">✓</a></td>
+    <td class="center"><a href="http://wellesleycooperativepreschool.com/" target="_blank" title="http://wellesleycooperativepreschool.com/">✓</a></td>
+    <td><span class="badge gray">Not started</span></td>
+  </tr>
+      </tbody>
+    </table>
+    <p class="no-results hidden" id="no-results">No providers match this filter.</p>
+  </div>
+
+  <script>
+    const tbody = document.getElementById('tbody');
+    const noResults = document.getElementById('no-results');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    let currentFilter = 'all';
+    let sortCol = 'dist';
+    let sortAsc = true;
+
+    function applyFilter() {
+      let visible = 0;
+      rows.forEach(r => {
+        const show = currentFilter === 'all' || r.dataset.status === currentFilter;
+        r.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      noResults.classList.toggle('hidden', visible > 0);
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        applyFilter();
+      });
+    });
+
+    document.querySelectorAll('th[data-col]').forEach(th => {
+      th.addEventListener('click', () => {
+        const col = th.dataset.col;
+        if (sortCol === col) { sortAsc = !sortAsc; } else { sortCol = col; sortAsc = true; }
+        document.querySelectorAll('th').forEach(t => t.textContent = t.textContent.replace(/ [↑↓]$/, ''));
+        th.textContent = th.textContent + (sortAsc ? ' ↑' : ' ↓');
+
+        const sorted = [...rows].sort((a, b) => {
+          let av, bv;
+          if (col === 'dist') {
+            av = parseFloat(a.dataset.dist); bv = parseFloat(b.dataset.dist);
+            return sortAsc ? av - bv : bv - av;
+          }
+          av = a.cells[['name','dist','type','subsidy','email','web','status'].indexOf(col)]?.textContent ?? '';
+          bv = b.cells[['name','dist','type','subsidy','email','web','status'].indexOf(col)]?.textContent ?? '';
+          return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+        });
+        sorted.forEach(r => tbody.appendChild(r));
+        applyFilter();
+      });
+    });
+  </script>
+</body>
+</html>
