@@ -162,7 +162,7 @@ Plain-text email template with placeholders:
 - `{{father_name}}` — Oscar Antonio Acelas Upegui
 - `{{mother_name}}` — Laura Daniela Sabogal Nieto
 - `{{contact_phone}}` — from env (`FATHER_PHONE` if added)
-- `{{reply_email}}` — martin.acelas.sabogal@gmail.com
+- `{{reply_email}}` — daycare.acelas.sabogal@gmail.com
 
 Tone: warm, brief, bilingual-aware (English body, mention available in French on request).
 
@@ -185,7 +185,7 @@ Tone: warm, brief, bilingual-aware (English body, mention available in French on
    b. Print provider name, distance, email to console
    c. Render inquiry email from template
    d. **Pause and instruct Claude** to send via Gmail MCP:
-      - From: `martin.acelas.sabogal@gmail.com`
+      - From: `daycare.acelas.sabogal@gmail.com`
       - To: provider email
       - CC: `oaacelasu@gmail.com`, `daniela.sabogal.nieto@gmail.com`
       - Subject: `Childcare inquiry — [Provider Name] — Starting March 2027`
@@ -202,7 +202,7 @@ Tone: warm, brief, bilingual-aware (English body, mention available in French on
 1. Read all providers with `application_status === 'applied'`
 2. Build lookup map: provider email domain → provider ID
 3. **Instruct Claude** to use Gmail MCP to:
-   - Read threads in `martin.acelas.sabogal@gmail.com` inbox from the past 7 days
+   - Read threads in `daycare.acelas.sabogal@gmail.com` inbox from the past 7 days
    - For each thread: check if sender matches a known provider domain or subject contains a provider name
    - Classify: `waitlisted` | `rejected` | `accepted` | `needs_more_info`
    - Return structured list: `[{ providerId, status, excerpt }]`

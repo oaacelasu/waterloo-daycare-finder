@@ -1,0 +1,47 @@
+Subject: Infant Care Inquiry – {{care_start}} Start Date / Demande de garde pour nourrisson – Date de début {{care_start}}
+
+Dear {{org_name}} Team,
+
+My name is {{mother_name}}, and I am writing to inquire about full-time infant care availability for my son, {{baby_name}}, born on {{baby_dob}}.
+
+{{programs_line_en}}
+
+We are looking for full-time care starting {{care_start}}, when my maternity leave ends. We live on Strasburg Road, Kitchener, and would be delighted to secure a spot for {{baby_name}}'s early years.
+
+Could you please let us know:
+1. Whether you have openings or a waitlist for infants starting {{care_start}}
+2. The steps to register or be placed on your waitlist
+
+We are happy to visit at your convenience and provide any additional information you may need.
+
+Thank you so much for your time. We look forward to hearing from you.
+
+Warm regards,
+{{mother_name}} & {{father_name}}
+{{mother_email}}
+{{contact_phone}}
+
+────────────────────────────────────────────────────────
+Veuillez trouver ci-dessous la version française. / Please find the French version below.
+────────────────────────────────────────────────────────
+
+Chère équipe de {{org_name}},
+
+Je me nomme {{mother_name}} et je vous écris afin de m'informer sur les disponibilités pour mon fils, {{baby_name}}, né le {{baby_dob}}.
+
+{{programs_line_fr}}
+
+Nous cherchons un service de garde à temps plein à compter du {{care_start}}, date à laquelle mon congé de maternité se termine. Nous habitons sur Strasburg Road, à Kitchener, et nous serions ravis de trouver une place pour les premières années de {{baby_name}}.
+
+Pourriez-vous nous indiquer :
+1. Si vous avez des places disponibles ou une liste d'attente pour les nourrissons à partir du {{care_start}}
+2. Les démarches pour s'inscrire ou figurer sur votre liste d'attente
+
+Nous sommes disponibles pour visiter à votre convenance et vous fournir tout renseignement supplémentaire.
+
+Merci infiniment de votre temps. Nous espérons avoir de vos nouvelles prochainement.
+
+Cordialement,
+{{mother_name}} & {{father_name}}
+{{mother_email}}
+{{contact_phone}}

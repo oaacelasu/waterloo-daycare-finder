@@ -5,6 +5,7 @@
   "type": "commonjs",
   "scripts": {
     "discover": "tsx src/scraper/discover.ts",
+    "enrich": "tsx src/scraper/enrich-emails.ts",
     "apply": "tsx src/mailer/apply.ts",
     "monitor": "tsx src/mailer/monitor.ts",
     "report": "tsx src/tracker/report.ts"
@@ -22,6 +23,7 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@types/imap-simple": "^4.2.10",
     "@types/node": "^25.6.2",
     "@types/nodemailer": "^8.0.0",
     "ts-node": "^10.9.2",
