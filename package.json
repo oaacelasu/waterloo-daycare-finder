@@ -8,7 +8,8 @@
     "enrich": "tsx src/scraper/enrich-emails.ts",
     "apply": "tsx src/mailer/apply.ts",
     "monitor": "tsx src/mailer/monitor.ts",
-    "report": "tsx src/tracker/report.ts"
+    "report": "tsx src/tracker/report.ts",
+    "form-apply": "tsx src/mailer/form-apply.ts"
   },
   "author": "Oscar Acelas",
   "license": "ISC",
